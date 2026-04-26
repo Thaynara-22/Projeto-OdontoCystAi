@@ -118,6 +118,7 @@
 
     .diag-btn-export { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; cursor: pointer; background: transparent; border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.6); font-size: .88rem; font-weight: 600; letter-spacing: .04em; transition: border-color .2s, color .2s, transform .18s; font-family: inherit; min-height: 48px; }
     .diag-btn-export:hover { border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.88); transform: translateY(-2px); }
+    .diag-btn-export:disabled { opacity: .5; pointer-events: none; }
 
     .diag-warning { display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-left: 3px solid rgba(255,180,60,.35); }
     .diag-warning-icon { color: rgba(255,180,60,.6); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
@@ -204,6 +205,7 @@
 <body>
   <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 
+  <!-- ── TOPBAR ── -->
   <header class="topbar" role="banner">
     <div class="container topbar-inner">
       <a href="home.html" class="brand" aria-label="OdontoCysto AI — página principal">
@@ -233,12 +235,14 @@
 
   <main id="conteudo-principal">
 
+    <!-- ── HERO ── -->
     <div class="diag-page-hero" role="banner" aria-label="Diagnóstico AI — cabeçalho">
       <div class="hero-grid-bg" aria-hidden="true"></div>
       <div class="hero-orb-deep a" aria-hidden="true"></div>
       <div class="hero-orb-deep b" aria-hidden="true"></div>
       <div class="container">
         <div class="diag-hero-inner">
+
           <div class="diag-hero-left">
             <nav class="diag-breadcrumb" aria-label="Caminho de navegação">
               <a href="home.html">OdontoCysto AI</a>
@@ -285,13 +289,17 @@
               <div class="diag-metric" style="grid-column:1/-1">
                 <div class="diag-metric-label">Modelo ativo</div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
-                  <div class="diag-metric-value" style="font-size:.88rem"><span class="gold">OC</span><span style="color:rgba(255,255,255,.4)">/</span><span style="color:rgba(255,255,255,.7)">3 — Build 2026.04</span></div>
+                  <div class="diag-metric-value" style="font-size:.88rem">
+                    <span class="gold">OC</span><span style="color:rgba(255,255,255,.4)">/</span><span style="color:rgba(255,255,255,.7)">3 — Build 2026.04</span>
+                  </div>
                   <div style="display:flex;align-items:center;gap:6px">
                     <div style="width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.2)"></div>
                     <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(74,222,128,.6);letter-spacing:.1em">ONLINE</span>
                   </div>
                 </div>
-                <div class="diag-metric-bar" style="margin-top:8px"><div class="diag-metric-bar-fill" style="width:72%;animation:progPulse 3s ease-in-out infinite alternate"></div></div>
+                <div class="diag-metric-bar" style="margin-top:8px">
+                  <div class="diag-metric-bar-fill" style="width:72%;animation:progPulse 3s ease-in-out infinite alternate"></div>
+                </div>
               </div>
             </div>
             <div class="diag-hero-right-footer">
@@ -299,16 +307,20 @@
               <div class="diag-build-dot" aria-hidden="true"></div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
 
+    <!-- ── CORPO PRINCIPAL ── -->
     <div class="diag-body">
       <div class="container">
         <div class="diag-layout">
 
+          <!-- PAINEL ESQUERDO -->
           <div class="diag-panel">
 
+            <!-- Passo 1: Upload -->
             <section class="diag-card" aria-labelledby="step1-title">
               <div class="diag-card-header">
                 <div class="diag-step-num" aria-hidden="true">1</div>
@@ -316,25 +328,35 @@
                 <span class="diag-card-tag">JPG · PNG · 5MB</span>
               </div>
               <div class="diag-card-body">
-                <div class="diag-upload" data-upload role="button" tabindex="0" aria-label="Clique ou arraste uma radiografia para análise">
-                  <svg class="diag-upload-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <div class="diag-upload" data-upload role="button" tabindex="0"
+                  aria-label="Clique ou arraste uma radiografia para análise">
+                  <svg class="diag-upload-icon" width="38" height="38" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="1.4"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="17 8 12 3 7 8"/>
                     <line x1="12" y1="3" x2="12" y2="15"/>
                   </svg>
                   <strong>Clique para selecionar ou arraste aqui</strong>
                   <small>Radiografias digitais nos formatos JPG ou PNG (máx. 5MB)</small>
-                  <input type="file" data-upload-input accept=".jpg,.jpeg,.png" aria-label="Enviar imagem da radiografia" />
+                  <input type="file" data-upload-input accept=".jpg,.jpeg,.png"
+                    aria-label="Enviar imagem da radiografia" />
                 </div>
                 <p class="diag-upload-status" data-upload-text aria-live="polite"></p>
                 <div class="diag-preview" role="img" aria-label="Pré-visualização da radiografia enviada">
-                  <img id="preview-exame" alt="Pré-visualização do exame enviado" style="max-width:100%;max-height:240px;display:none;border-radius:10px;" />
-                  <span id="preview-placeholder" style="font-size:.8rem;color:rgba(255,255,255,.25)">Nenhuma imagem selecionada</span>
+                  <img id="preview-exame" alt="Pré-visualização do exame enviado"
+                    style="max-width:100%;max-height:240px;display:none;border-radius:10px;" />
+                  <span id="preview-placeholder" style="font-size:.8rem;color:rgba(255,255,255,.25)">
+                    Nenhuma imagem selecionada
+                  </span>
                 </div>
-                <p id="status-analise" style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:8px" aria-live="polite"></p>
+                <p id="status-analise"
+                  style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:8px"
+                  aria-live="polite"></p>
               </div>
             </section>
 
+            <!-- Passo 2: Dados clínicos -->
             <section class="diag-card" aria-labelledby="step2-title">
               <div class="diag-card-header">
                 <div class="diag-step-num" aria-hidden="true">2</div>
@@ -345,7 +367,8 @@
                 <div class="diag-fields">
                   <div class="diag-field">
                     <label class="diag-label" for="idade">Idade</label>
-                    <input id="idade" class="diag-input" type="number" min="0" max="120" placeholder="Ex.: 35" aria-required="true" />
+                    <input id="idade" class="diag-input" type="number" min="0" max="120"
+                      placeholder="Ex.: 35" aria-required="true" />
                   </div>
                   <div class="diag-field">
                     <label class="diag-label" for="sexo">Sexo</label>
@@ -358,37 +381,56 @@
                   </div>
                   <div class="diag-field">
                     <label class="diag-label" for="localizacao">Localização da lesão</label>
-                    <input id="localizacao" class="diag-input" type="text" placeholder="Ex.: mandíbula posterior" aria-required="true" />
+                    <input id="localizacao" class="diag-input" type="text"
+                      placeholder="Ex.: mandíbula posterior" aria-required="true" />
                   </div>
                   <div class="diag-field">
                     <label class="diag-label" for="sintomas">Sinais / sintomas</label>
-                    <input id="sintomas" class="diag-input" type="text" placeholder="Ex.: dor, aumento de volume" />
+                    <input id="sintomas" class="diag-input" type="text"
+                      placeholder="Ex.: dor, aumento de volume" />
                   </div>
                   <div class="diag-field full">
                     <label class="diag-label" for="hist">Histórico clínico</label>
-                    <textarea id="hist" class="diag-input" rows="4" placeholder="Resumo clínico do caso"></textarea>
+                    <textarea id="hist" class="diag-input" rows="4"
+                      placeholder="Resumo clínico do caso"></textarea>
                   </div>
                 </div>
+
                 <div class="diag-actions" style="margin-top:18px">
-                  <button class="diag-btn-process" data-process aria-label="Processar radiografia com inteligência artificial">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <button class="diag-btn-process" data-process
+                    aria-label="Processar radiografia com inteligência artificial">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
                     Processar com IA
                   </button>
-                  <button class="diag-btn-export" id="btn-exportar" aria-label="Exportar relatório do diagnóstico">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Exportar relatório
+                  <button class="diag-btn-export" id="btn-exportar"
+                    aria-label="Exportar relatório em PDF">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Exportar PDF
                   </button>
                 </div>
+
                 <div class="diag-warning" style="margin-top:16px" role="note">
                   <span class="diag-warning-icon" aria-hidden="true">⚠</span>
                   <p>Ferramenta de apoio à decisão. Não substitui exame histopatológico nem julgamento clínico.</p>
                 </div>
+
                 <div class="diag-notice" data-status style="margin-top:12px" aria-live="polite">
                   Envie a imagem, preencha os campos obrigatórios e clique em "Processar com IA".
                 </div>
               </div>
             </section>
 
+            <!-- Passo 3: Interpretabilidade -->
             <section class="diag-card" aria-labelledby="step3-title">
               <div class="diag-card-header">
                 <div class="diag-step-num" aria-hidden="true">3</div>
@@ -397,12 +439,17 @@
               <div class="diag-card-body">
                 <div class="diag-explain">
                   <div class="diag-explain-title">Interpretabilidade</div>
-                  <p data-result-explain>O resultado será explicado em linguagem simples, citando padrões radiográficos, localização, contexto clínico e possíveis fatores de atenção.</p>
+                  <p data-result-explain>
+                    O resultado será explicado em linguagem simples, citando padrões
+                    radiográficos, localização, contexto clínico e possíveis fatores de atenção.
+                  </p>
                 </div>
               </div>
             </section>
+
           </div>
 
+          <!-- PAINEL DIREITO: resultado -->
           <div class="diag-result" aria-label="Resultado do diagnóstico AI">
             <div class="diag-result-main">
               <div class="diag-result-header">
@@ -420,7 +467,8 @@
                     <div class="diag-result-prob-unit">probabilidade</div>
                   </div>
                 </div>
-                <div class="diag-confidence-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="diag-confidence-bar" role="progressbar"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
                   <div class="diag-confidence-fill" style="width:0%" id="conf-bar"></div>
                 </div>
                 <div class="diag-divider"></div>
@@ -430,7 +478,9 @@
                   <span class="diag-tag">Região posterior de mandíbula</span>
                 </div>
               </div>
-              <div class="diag-result-notice" role="note">Aguardando processamento. Preencha os dados e clique em "Processar com IA".</div>
+              <div class="diag-result-notice" role="note">
+                Aguardando processamento. Preencha os dados e clique em "Processar com IA".
+              </div>
               <div class="diag-result-warning" role="note">
                 <span style="color:rgba(255,180,60,.55);font-size:.9rem;flex-shrink:0" aria-hidden="true">⚠</span>
                 <p>Não substitui exame histopatológico nem julgamento profissional.</p>
@@ -440,17 +490,19 @@
             <div class="diag-coming">
               <div class="diag-coming-label">Em desenvolvimento</div>
               <div class="diag-coming-list">
-                <div class="diag-coming-item">Exportação de laudos em PDF</div>
                 <div class="diag-coming-item">Mapa de calor sobre a imagem</div>
                 <div class="diag-coming-item">Base de casos educativos</div>
                 <div class="diag-coming-item">Modelo com maior acurácia</div>
+                <div class="diag-coming-item">Integração com prontuário</div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </div>
 
+    <!-- ── CISTOS ANALISADOS ── -->
     <div class="diag-section">
       <div class="container">
         <div class="diag-section-title reveal">
@@ -467,11 +519,13 @@
           <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">📐</span><h3>Cisto Globulomaxilar</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Fissural globulomaxilar</p><p>Localizado entre as raízes do incisivo lateral e canino superiores, com aspecto em "gota invertida" e divergência das raízes adjacentes.</p></div>
         </div>
         <div class="diag-notice" style="margin-top:20px;max-width:900px" role="note">
-          <strong style="color:rgba(160,190,255,.7)">Importante:</strong> o escopo de análise poderá ser expandido em versões futuras do modelo, à medida que novas radiografias anotadas forem incorporadas ao treinamento.
+          <strong style="color:rgba(160,190,255,.7)">Importante:</strong>
+          o escopo de análise poderá ser expandido em versões futuras do modelo, à medida que novas radiografias anotadas forem incorporadas ao treinamento.
         </div>
       </div>
     </div>
 
+    <!-- ── SOBRE A IA ── -->
     <div class="diag-about">
       <div class="container">
         <div class="diag-section-title reveal">
@@ -486,11 +540,15 @@
         </div>
       </div>
     </div>
+
   </main>
 
   <footer class="footer" role="contentinfo">
     <div class="container footer-inner">
-      <div><strong>OdontoCysto AI</strong><span class="tiny">Plataforma acadêmica · Não substitui a análise de um profissional da área.</span></div>
+      <div>
+        <strong>OdontoCysto AI</strong>
+        <span class="tiny">Plataforma acadêmica · Não substitui a análise de um profissional da área.</span>
+      </div>
       <nav aria-label="Links do rodapé" style="display:flex;gap:14px;flex-wrap:wrap">
         <a href="termos-de-uso.html">Termos de Uso</a>
         <a href="politica-de-privacidade.html">Política de Privacidade</a>
@@ -500,6 +558,334 @@
   </footer>
 
   <button class="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+
+  <!-- ── ALTERAÇÃO 1: CDN do jsPDF para geração de PDF client-side ── -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
   <script src="script.js"></script>
+
+  <!-- ── ALTERAÇÃO 2: Lógica de exportação de PDF ── -->
+  <script>
+    (function () {
+      function qs(sel) { return document.querySelector(sel); }
+      function qsa(sel) { return [...document.querySelectorAll(sel)]; }
+
+      const exportBtn = qs("#btn-exportar");
+      if (!exportBtn) return;
+
+      exportBtn.addEventListener("click", () => {
+
+        // Coleta resultado atual
+        const prob    = qs("[data-result-prob]")?.textContent?.trim();
+        const titulo  = qs("[data-result-title]")?.textContent?.trim();
+        const explain = qs("[data-result-explain]")?.textContent?.trim();
+        const tags    = qsa("[data-result-tags] .diag-tag").map(t => t.textContent.trim()).filter(Boolean);
+
+        // Coleta dados clínicos
+        const idade   = qs("#idade")?.value.trim()       || "Não informado";
+        const sexo    = qs("#sexo")?.value.trim()        || "Não informado";
+        const local   = qs("#localizacao")?.value.trim() || "Não informado";
+        const sintoma = qs("#sintomas")?.value.trim()    || "Não informado";
+        const hist    = qs("#hist")?.value.trim()        || "Não informado";
+
+        // Bloqueia exportação sem resultado
+        if (!prob || prob === "–") {
+          exportBtn.textContent = "⚠ Processe primeiro";
+          setTimeout(resetBtn, 2200);
+          return;
+        }
+
+        // Verifica se a biblioteca carregou
+        if (typeof window.jspdf === "undefined") {
+          exportBtn.textContent = "⚠ Biblioteca não carregada";
+          setTimeout(resetBtn, 2500);
+          return;
+        }
+
+        // Estado de carregamento
+        exportBtn.disabled = true;
+        exportBtn.textContent = "Gerando PDF…";
+
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+          // ── Paleta ──
+          const azulEscuro = [7,   9,  26];
+          const azulMedio  = [11,  16, 40];
+          const dourado    = [201, 168, 76];
+          const branco     = [255, 255, 255];
+          const cinzaClaro = [230, 230, 240];
+          const cinzaMedio = [160, 170, 200];
+          const vermelho   = [196, 77,  77];
+
+          const pw = doc.internal.pageSize.getWidth();
+          const ph = doc.internal.pageSize.getHeight();
+
+          // ── Fundo geral ──
+          doc.setFillColor(...azulEscuro);
+          doc.rect(0, 0, pw, ph, "F");
+
+          // ── Header ──
+          doc.setFillColor(...azulMedio);
+          doc.rect(0, 0, pw, 38, "F");
+          doc.setDrawColor(...dourado);
+          doc.setLineWidth(0.5);
+          doc.line(0, 38, pw, 38);
+
+          // Logo OC
+          doc.setFillColor(...dourado);
+          doc.roundedRect(12, 8, 20, 20, 4, 4, "F");
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(11);
+          doc.setTextColor(...azulEscuro);
+          doc.text("OC", 22, 21, { align: "center" });
+
+          // Nome do sistema
+          doc.setTextColor(...branco);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(14);
+          doc.text("OdontoCysto AI", 38, 16);
+          doc.setTextColor(...cinzaMedio);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.text("Plataforma acadêmica de apoio ao diagnóstico", 38, 22);
+
+          // Título e data (canto direito)
+          const agora   = new Date();
+          const dataStr = agora.toLocaleDateString("pt-BR");
+          const horaStr = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          doc.setTextColor(...dourado);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.text("RELATÓRIO DIAGNÓSTICO", pw - 12, 14, { align: "right" });
+          doc.setTextColor(...cinzaMedio);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.5);
+          doc.text(`Gerado em: ${dataStr} às ${horaStr}`, pw - 12, 22, { align: "right" });
+          doc.text("Uso exclusivamente acadêmico", pw - 12, 28, { align: "right" });
+
+          let y = 48;
+
+          // ── Seção: Dados clínicos ──
+          doc.setFillColor(...azulMedio);
+          doc.roundedRect(12, y, pw - 24, 8, 2, 2, "F");
+          doc.setDrawColor(...dourado);
+          doc.setLineWidth(0.4);
+          doc.line(12, y, 12, y + 8);
+          doc.setTextColor(...dourado);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8);
+          doc.text("DADOS CLÍNICOS DO PACIENTE", 17, y + 5.2);
+          y += 13;
+
+          const dadosClinicos = [
+            ["Idade",       idade],
+            ["Sexo",        sexo],
+            ["Localização", local],
+            ["Sintomas",    sintoma],
+          ];
+          const colW = (pw - 24) / 2;
+          const rowH = 13;
+
+          dadosClinicos.forEach(([label, valor], i) => {
+            const col = i % 2;
+            const row = Math.floor(i / 2);
+            const cx  = 12 + col * colW;
+            const cy  = y + row * rowH;
+            doc.setFillColor(...azulMedio);
+            doc.roundedRect(cx, cy, colW - 2, rowH - 2, 2, 2, "F");
+            doc.setTextColor(...cinzaMedio);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(7);
+            doc.text(label.toUpperCase(), cx + 4, cy + 5);
+            doc.setTextColor(...branco);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.text(valor.length > 30 ? valor.slice(0, 28) + "…" : valor, cx + 4, cy + 10);
+          });
+
+          y += Math.ceil(dadosClinicos.length / 2) * rowH + 6;
+
+          // Histórico clínico
+          if (hist && hist !== "Não informado") {
+            doc.setFillColor(...azulMedio);
+            doc.roundedRect(12, y, pw - 24, 18, 2, 2, "F");
+            doc.setTextColor(...cinzaMedio);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(7);
+            doc.text("HISTÓRICO CLÍNICO", 16, y + 5);
+            doc.setTextColor(...branco);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            const histLines = doc.splitTextToSize(hist, pw - 36);
+            doc.text(histLines.slice(0, 2), 16, y + 11);
+            y += 24;
+          }
+
+          y += 4;
+
+          // ── Seção: Sugestão diagnóstica ──
+          doc.setFillColor(...azulMedio);
+          doc.roundedRect(12, y, pw - 24, 8, 2, 2, "F");
+          doc.setDrawColor(...dourado);
+          doc.setLineWidth(0.4);
+          doc.line(12, y, 12, y + 8);
+          doc.setTextColor(...dourado);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8);
+          doc.text("SUGESTÃO DIAGNÓSTICA", 17, y + 5.2);
+          y += 13;
+
+          // Card do diagnóstico
+          doc.setFillColor(18, 24, 58);
+          doc.roundedRect(12, y, pw - 24, 36, 3, 3, "F");
+          doc.setDrawColor(...dourado);
+          doc.setLineWidth(0.8);
+          doc.line(12, y, pw - 12, y);
+          doc.setLineWidth(0.3);
+          doc.roundedRect(12, y, pw - 24, 36, 3, 3, "S");
+
+          doc.setTextColor(...cinzaMedio);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.text("HIPÓTESE PRINCIPAL", 18, y + 8);
+
+          doc.setTextColor(...branco);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(13);
+          const tituloLines = doc.splitTextToSize(titulo || "–", pw - 80);
+          doc.text(tituloLines, 18, y + 16);
+
+          // Probabilidade
+          doc.setTextColor(...dourado);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(26);
+          doc.text(prob, pw - 16, y + 22, { align: "right" });
+          doc.setTextColor(...cinzaMedio);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          doc.text("probabilidade", pw - 16, y + 29, { align: "right" });
+
+          // Barra de confiança
+          const barX    = 18;
+          const barY    = y + 30;
+          const barW    = pw - 80;
+          const probNum = parseFloat(prob.replace("%", "")) || 0;
+          doc.setFillColor(40, 50, 90);
+          doc.roundedRect(barX, barY, barW, 3, 1.5, 1.5, "F");
+          doc.setFillColor(...dourado);
+          doc.roundedRect(barX, barY, barW * (probNum / 100), 3, 1.5, 1.5, "F");
+
+          y += 42;
+
+          // Tags
+          if (tags.length > 0) {
+            let tx = 12;
+            tags.forEach(tag => {
+              const tw = doc.getTextWidth(tag) + 8;
+              if (tx + tw > pw - 12) return;
+              doc.setFillColor(...azulMedio);
+              doc.roundedRect(tx, y, tw, 7, 2, 2, "F");
+              doc.setDrawColor(80, 120, 220);
+              doc.setLineWidth(0.2);
+              doc.roundedRect(tx, y, tw, 7, 2, 2, "S");
+              doc.setTextColor(160, 190, 255);
+              doc.setFont("helvetica", "normal");
+              doc.setFontSize(7);
+              doc.text(tag, tx + 4, y + 4.8);
+              tx += tw + 3;
+            });
+            y += 13;
+          }
+
+          y += 4;
+
+          // ── Seção: Interpretabilidade ──
+          const isDefaultExplain = !explain || explain.includes("resultado será explicado");
+          if (!isDefaultExplain) {
+            doc.setFillColor(...azulMedio);
+            doc.roundedRect(12, y, pw - 24, 8, 2, 2, "F");
+            doc.setDrawColor(...dourado);
+            doc.setLineWidth(0.4);
+            doc.line(12, y, 12, y + 8);
+            doc.setTextColor(...dourado);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(8);
+            doc.text("INTERPRETABILIDADE", 17, y + 5.2);
+            y += 12;
+
+            doc.setFillColor(18, 24, 58);
+            const explainLines = doc.splitTextToSize(explain, pw - 36);
+            const explainH = explainLines.length * 5 + 10;
+            doc.roundedRect(12, y, pw - 24, explainH, 2, 2, "F");
+            doc.setTextColor(...cinzaClaro);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            doc.text(explainLines, 18, y + 7);
+            y += explainH + 8;
+          }
+
+          // ── Aviso legal ──
+          const disclaimerY = ph - 36;
+          doc.setDrawColor(...dourado);
+          doc.setLineWidth(0.3);
+          doc.line(12, disclaimerY, pw - 12, disclaimerY);
+
+          doc.setFillColor(30, 10, 10);
+          doc.roundedRect(12, disclaimerY + 4, pw - 24, 20, 2, 2, "F");
+          doc.setDrawColor(...vermelho);
+          doc.setLineWidth(0.6);
+          doc.line(12, disclaimerY + 4, 12, disclaimerY + 24);
+
+          doc.setTextColor(232, 160, 160);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.text("⚠  AVISO IMPORTANTE", 17, disclaimerY + 10);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7);
+          const aviso =
+            "Este relatório é gerado por uma ferramenta de apoio à decisão de caráter acadêmico. " +
+            "Não substitui o exame histopatológico, laudo radiográfico ou julgamento de profissional " +
+            "habilitado. Não constitui diagnóstico definitivo nem conduta terapêutica.";
+          doc.text(doc.splitTextToSize(aviso, pw - 36), 17, disclaimerY + 16);
+
+          // Rodapé
+          doc.setTextColor(...cinzaMedio);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.5);
+          doc.text(
+            "OdontoCysto AI  ·  Projeto acadêmico  ·  Uso não comercial",
+            pw / 2, ph - 8, { align: "center" }
+          );
+
+          // ── Salva o arquivo ──
+          doc.save(`OdontoCysto_Diagnostico_${dataStr.replace(/\//g, "-")}.pdf`);
+
+        } catch (err) {
+          console.error("Erro ao gerar PDF:", err);
+          exportBtn.textContent = "⚠ Erro ao gerar PDF";
+          setTimeout(resetBtn, 2500);
+        } finally {
+          exportBtn.disabled = false;
+          resetBtn();
+        }
+      });
+
+      function resetBtn() {
+        exportBtn.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg> Exportar PDF`;
+        exportBtn.disabled = false;
+      }
+    })();
+  </script>
+
 </body>
 </html>
