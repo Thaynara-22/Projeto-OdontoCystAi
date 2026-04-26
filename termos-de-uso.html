@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Termos de Uso — OdontoCysto AI</title>
+  <meta name="description" content="Termos de Uso da plataforma OdontoCysto AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .legal-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, #0f2a5e 100%); color: #fff; padding: 56px 0 48px; position: relative; overflow: hidden; }
+    .legal-hero .hero-bg-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .legal-hero .hero-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .18; }
+    .legal-hero .hero-orb-1 { width: 420px; height: 420px; background: radial-gradient(circle, var(--primary-4), transparent); top: -100px; right: -60px; }
+    .legal-hero .hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 40px 40px; }
+    .legal-hero-inner { position: relative; z-index: 1; }
+    .legal-hero .kicker { color: rgba(255,255,255,.55); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .legal-hero .kicker::before { content: ''; display: inline-block; width: 18px; height: 2px; background: rgba(255,255,255,.4); border-radius: 2px; }
+    .legal-hero h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.12; margin-bottom: 14px; }
+    .legal-hero p { color: rgba(255,255,255,.75); font-size: .97rem; }
+    .legal-hero .update-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: .83rem; color: rgba(255,255,255,.85); backdrop-filter: blur(8px); }
+    .update-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); animation: pulse-dot 2s ease infinite; }
+    .legal-layout { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: start; padding: 56px 0 72px; }
+    .legal-toc { position: sticky; top: 88px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+    .legal-toc-title { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .legal-toc-title::before { content: ''; display: inline-block; width: 14px; height: 2px; background: var(--gold); border-radius: 2px; }
+    .legal-toc nav { display: grid; gap: 2px; }
+    .legal-toc a { display: flex; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: .85rem; color: var(--muted); font-weight: 500; transition: background .18s ease, color .18s ease; line-height: 1.4; min-height: 36px; }
+    .legal-toc a:hover { background: var(--surface-2); color: var(--gold-light); }
+    .legal-toc a.active { background: var(--surface-2); color: var(--gold-light); font-weight: 700; }
+    .legal-content { min-width: 0; }
+    .legal-section { margin-bottom: 48px; scroll-margin-top: 100px; }
+    .legal-section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .legal-section-num { width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font-size: .82rem; font-weight: 800; color: var(--gold-light); flex-shrink: 0; }
+    .legal-section h2 { font-family: 'DM Sans', system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -.01em; margin: 0; }
+    .legal-section p { color: var(--muted); font-size: .96rem; line-height: 1.75; margin-bottom: 12px; }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-section strong { color: var(--text); font-weight: 700; }
+    .legal-list { list-style: none; display: grid; gap: 8px; margin: 10px 0 14px; padding-left: 4px; }
+    .legal-list li { display: flex; gap: 10px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+    .legal-list li::before { content: '–'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .legal-highlight { background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; margin: 14px 0; font-size: .93rem; color: var(--text-2); line-height: 1.65; }
+    .legal-warning { background: rgba(196,77,77,.07); border: 1px solid rgba(196,77,77,.2); border-left: 4px solid var(--danger); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; margin: 14px 0; font-size: .93rem; color: #e8a0a0; font-weight: 600; line-height: 1.65; }
+    .legal-sep { height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); margin: 40px 0; }
+    @media (max-width: 900px) { .legal-layout { grid-template-columns: 1fr; } .legal-toc { position: static; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="home.html" class="brand" aria-label="OdontoCysto AI — página inicial">
+        <div class="brand-mark" aria-hidden="true">OC</div>
+        <div class="brand-text"><strong>OdontoCysto AI</strong><span>Apoio ao diagnóstico em Odontologia</span></div>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="home.html">Home</a>
+        <a href="home.html#sobre">Sobre</a>
+        <a href="home.html#suporte">Contato</a>
+        <button class="btn btn-primary" data-open-diagnostico>Diagnóstico AI</button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer-termos">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="nav-drawer-termos" aria-label="Menu mobile">
+      <a href="home.html">Home</a>
+      <a href="home.html#sobre">Sobre</a>
+      <a href="home.html#suporte">Contato</a>
+      <button class="drawer-cta" data-open-diagnostico>✦ Diagnóstico AI</button>
+    </nav>
+  </header>
+
+  <div class="legal-hero" role="banner">
+    <div class="hero-bg-decor" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-grid-lines"></div>
+    </div>
+    <div class="container legal-hero-inner">
+      <div class="kicker">Documentos legais</div>
+      <h1>Termos de Uso</h1>
+      <p>Leia com atenção antes de utilizar o OdontoCysto AI.</p>
+      <div class="update-badge"><span class="update-dot" aria-hidden="true"></span>Última atualização: 19/04/2026</div>
+    </div>
+  </div>
+
+  <main id="conteudo-principal">
+    <div class="container">
+      <div class="legal-layout">
+
+        <aside class="legal-toc" aria-label="Sumário dos termos">
+          <div class="legal-toc-title">Sumário</div>
+          <nav>
+            <a href="#sec-1">1. Definições</a>
+            <a href="#sec-2">2. Objetivo e escopo</a>
+            <a href="#sec-3">3. Caráter não substitutivo</a>
+            <a href="#sec-4">4. Público-alvo</a>
+            <a href="#sec-5">5. Radiografias acadêmicas</a>
+            <a href="#sec-6">6. Upload e armazenamento</a>
+            <a href="#sec-7">7. Dados pessoais e privacidade</a>
+            <a href="#sec-8">8. Responsabilidades do Usuário</a>
+            <a href="#sec-9">9. Propriedade intelectual</a>
+            <a href="#sec-10">10. Conteúdos de terceiros</a>
+            <a href="#sec-11">11. Isenção de garantias</a>
+            <a href="#sec-12">12. Limitação de responsabilidade</a>
+            <a href="#sec-13">13. Alterações</a>
+            <a href="#sec-14">14. Comunicações</a>
+            <a href="#sec-15">15. Disposições gerais</a>
+            <a href="#sec-16">16. Lei aplicável e foro</a>
+          </nav>
+        </aside>
+
+        <article class="legal-content" id="conteudo-termos">
+          <div class="legal-highlight">Bem-vindo ao OdontoCysto AI ("Sistema" ou "Site"). Ao acessar ou utilizar o OdontoCysto AI, você declara ter lido, compreendido e concordado com estes Termos de Uso. Caso não concorde com qualquer disposição, você não deve utilizar o Sistema.</div>
+
+          <section class="legal-section" id="sec-1">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">1</div><h2>Definições</h2></div>
+            <p>Para fins deste documento, consideram-se:</p>
+            <ul class="legal-list">
+              <li><strong>"Usuário":</strong> toda pessoa que acessa ou utiliza o Sistema, seja profissional de saúde, estudante, pesquisador ou outro interessado.</li>
+              <li><strong>"Desenvolvedor":</strong> pessoa física ou jurídica responsável pela concepção, desenvolvimento, manutenção e disponibilização do OdontoCysto AI.</li>
+              <li><strong>"Conteúdo":</strong> todas as informações, dados, radiografias, textos, gráficos, probabilidades, classificações, relatórios, interfaces e demais materiais exibidos ou gerados pelo Sistema.</li>
+              <li><strong>"Ferramenta de IA":</strong> modelos, algoritmos e rotinas computacionais utilizados pelo Sistema para análise de dados e geração de resultados (outputs).</li>
+            </ul>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-2">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">2</div><h2>Objetivo e escopo do OdontoCysto AI</h2></div>
+            <p>O OdontoCysto AI é uma ferramenta fundamentada em estudos da área de Tecnologia da Informação, desenvolvida com o objetivo de auxiliar na compreensão e na resolução de problemas nos âmbitos laboral, social e educacional, com foco na odontologia.</p>
+            <p>Especificamente, o Sistema foi projetado para apoiar o estudo e o processo de diagnóstico de cistos odontogênicos, por meio do uso de técnicas de inteligência artificial aplicadas à análise de radiografias e à identificação de padrões relacionados a essas patologias.</p>
+            <div class="legal-highlight">O OdontoCysto AI tem caráter educacional, científico e de apoio à decisão, não constituindo ferramenta de diagnóstico definitivo, laudo oficial, prescrição ou qualquer tipo de atendimento clínico individualizado.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-3">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">3</div><h2>Caráter não substitutivo de avaliação clínica</h2></div>
+            <div class="legal-warning" role="note">As saídas geradas pela Ferramenta de IA – incluindo análises, probabilidades, classificações, sugestões de suspeita diagnóstica ou quaisquer resultados semelhantes – possuem caráter auxiliar e informativo. Em nenhuma hipótese devem ser consideradas como diagnóstico definitivo, laudo radiográfico, parecer clínico ou conduta terapêutica.</div>
+            <p>A interpretação das radiografias, a definição do diagnóstico, a escolha do tratamento e o acompanhamento do paciente são de responsabilidade exclusiva do profissional de saúde habilitado, de acordo com as normas éticas e legais vigentes na odontologia e na área da saúde.</p>
+            <p>O Usuário compromete-se a não utilizar o Sistema como única base para decisões clínicas, devendo sempre confrontar as informações fornecidas com exame clínico, exames complementares, evidências científicas e diretrizes profissionais.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-4">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">4</div><h2>Público-alvo</h2></div>
+            <p>O OdontoCysto AI é destinado principalmente a:</p>
+            <ul class="legal-list">
+              <li>Cirurgiões-dentistas e outros profissionais de saúde interessados em cistos odontogênicos.</li>
+              <li>Estudantes de graduação e pós-graduação em odontologia e áreas correlatas.</li>
+              <li>Pesquisadores e profissionais de TI que estudam aplicações de inteligência artificial em saúde.</li>
+              <li>Instituições de ensino e pesquisa.</li>
+            </ul>
+            <div class="legal-warning" role="note">O Sistema não é destinado a leigos que buscam diagnóstico pessoal, laudo ou indicação de tratamento para seu próprio caso clínico.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-5">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">5</div><h2>Radiografias de base acadêmica</h2></div>
+            <p>Parte das radiografias e dados odontológicos utilizados no treinamento, teste e demonstração da Ferramenta de IA são provenientes de bases de dados de universidades ou instituições acadêmicas renomadas, previamente anonimizadas, sem inclusão de dados pessoais que permitam a identificação direta dos pacientes.</p>
+            <p>O Usuário compromete-se a respeitar a natureza acadêmica e anonimizada das imagens, abstendo-se de qualquer tentativa de reidentificar pacientes ou de combinar os dados com outras fontes para fins de identificação.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-6">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">6</div><h2>Upload e armazenamento de radiografias pelo Usuário</h2></div>
+            <p>O OdontoCysto AI permite que o Usuário faça upload de radiografias odontológicas para fins de análise pela Ferramenta de IA e demonstração de suas funcionalidades.</p>
+            <p>Ao fazer upload de radiografias, o Usuário declara e garante que:</p>
+            <ul class="legal-list">
+              <li>Possui legitimidade e autorização para utilizar as imagens.</li>
+              <li>Adotou, sempre que possível, medidas para anonimizar os dados do paciente, removendo identificadores pessoais das imagens e dos arquivos anexos.</li>
+              <li>Não está violando direitos de imagem, privacidade, sigilo profissional ou qualquer norma ética ou legal aplicável.</li>
+            </ul>
+            <div class="legal-highlight">As radiografias enviadas pelo Usuário serão armazenadas em banco de dados próprio do OdontoCysto AI, hospedado em ambiente com medidas de segurança técnicas e organizacionais adequadas, em conformidade com a LGPD.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-7">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">7</div><h2>Dados pessoais e privacidade</h2></div>
+            <p>O tratamento de dados pessoais relacionados ao uso do OdontoCysto AI observará a Lei Geral de Proteção de Dados Pessoais – LGPD (Lei nº 13.709/2018) e demais normas aplicáveis.</p>
+            <p>Detalhes sobre coleta, uso, compartilhamento, armazenamento e direitos dos titulares constam na <a href="politica-de-privacidade.html" style="color:var(--gold-light);font-weight:700;">Política de Privacidade do OdontoCysto AI</a>, que integra estes Termos de Uso por referência.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-8">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">8</div><h2>Uso do Sistema e responsabilidades do Usuário</h2></div>
+            <p>O Usuário compromete-se a:</p>
+            <ul class="legal-list">
+              <li>Utilizar o Sistema de forma ética, responsável e em conformidade com a legislação vigente.</li>
+              <li>Não utilizar o Sistema para fins ilícitos, discriminatórios, fraudulentos ou que violem direitos de terceiros.</li>
+              <li>Não tentar burlar, desativar ou comprometer a segurança, integridade ou desempenho do Sistema.</li>
+              <li>Não executar engenharia reversa, cópia não autorizada ou extração massiva de dados do Sistema.</li>
+            </ul>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-9">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">9</div><h2>Propriedade intelectual</h2></div>
+            <p>A estrutura do OdontoCysto AI, seu código-fonte, interfaces, banco de dados, modelos de IA, logotipos e demais elementos são de titularidade do Desenvolvedor ou de terceiros licenciantes, sendo protegidos pelas leis de propriedade intelectual.</p>
+            <ul class="legal-list">
+              <li>É vedado reproduzir, distribuir, modificar, publicar ou explorar economicamente qualquer parte do Sistema sem autorização prévia e por escrito do Desenvolvedor.</li>
+              <li>É vedado utilizar marcas, nomes, logotipos ou sinais distintivos do Sistema sem autorização.</li>
+            </ul>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-10">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">10</div><h2>Conteúdos acadêmicos e de terceiros</h2></div>
+            <p>O Sistema pode exibir referências a artigos científicos, bases de dados, diretrizes, sites ou outros materiais de terceiros. Essas referências são fornecidas apenas como apoio acadêmico e não implicam endosso ou responsabilidade do Desenvolvedor quanto ao seu conteúdo.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-11">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">11</div><h2>Isenção de garantias</h2></div>
+            <p>O OdontoCysto AI é disponibilizado "no estado em que se encontra", sem garantias de qualquer natureza. O Desenvolvedor não garante que o Sistema funcionará de forma ininterrupta, que seus resultados serão precisos ou adequados a qualquer caso clínico específico, nem que eventuais falhas serão corrigidas imediatamente.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-12">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">12</div><h2>Limitação de responsabilidade</h2></div>
+            <p>Na máxima extensão permitida pela legislação aplicável, o Desenvolvedor não se responsabiliza por quaisquer danos decorrentes do uso do OdontoCysto AI, de decisões clínicas baseadas nele, ou de falhas técnicas do Sistema.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-13">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">13</div><h2>Alterações do Sistema e destes Termos</h2></div>
+            <p>O Desenvolvedor poderá alterar, suspender ou descontinuar o OdontoCysto AI a qualquer tempo.</p>
+            <div class="legal-highlight">O uso continuado do OdontoCysto AI após a publicação de nova versão destes Termos será interpretado como concordância com as alterações realizadas.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-14">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">14</div><h2>Comunicações</h2></div>
+            <p>Quaisquer comunicações relacionadas ao OdontoCysto AI ou a estes Termos de Uso poderão ser feitas pelos canais de contato disponibilizados no próprio Sistema ou pelo e-mail <strong>[E-MAIL DE CONTATO]</strong>.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-15">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">15</div><h2>Disposições gerais</h2></div>
+            <p>Estes Termos de Uso, juntamente com a Política de Privacidade, constituem o acordo integral entre o Usuário e o Desenvolvedor quanto ao uso do OdontoCysto AI.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-16">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">16</div><h2>Lei aplicável e foro</h2></div>
+            <p>Estes Termos de Uso são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da Comarca de <strong>[CIDADE/UF]</strong>, com renúncia a qualquer outro, para dirimir controvérsias decorrentes destes Termos ou do uso do Sistema.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div><strong>OdontoCysto AI</strong><br /><span class="tiny">Projeto acadêmico de apoio ao diagnóstico.</span></div>
+      <nav aria-label="Links do rodapé" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="termos-de-uso.html" style="color:var(--gold-light);font-weight:700">Termos de Uso</a>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="home.html#suporte">Contato</a>
+        <a href="home.html#referencias">Referências</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js"></script>
+  <script>
+    const sections = document.querySelectorAll('.legal-section');
+    const tocLinks  = document.querySelectorAll('.legal-toc a');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.legal-toc a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

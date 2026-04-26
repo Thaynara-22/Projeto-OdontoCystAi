@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — OdontoCysto AI</title>
+  <meta name="description" content="Política de Privacidade do OdontoCysto AI. Saiba como coletamos, usamos e protegemos seus dados em conformidade com a LGPD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .legal-hero { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, #0f2a5e 100%); color: #fff; padding: 56px 0 48px; position: relative; overflow: hidden; }
+    .legal-hero .hero-bg-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .legal-hero .hero-orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .18; }
+    .legal-hero .hero-orb-1 { width: 420px; height: 420px; background: radial-gradient(circle, var(--primary-4), transparent); top: -100px; right: -60px; }
+    .legal-hero .hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 40px 40px; }
+    .legal-hero-inner { position: relative; z-index: 1; }
+    .legal-hero .kicker { color: rgba(255,255,255,.55); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .legal-hero .kicker::before { content: ''; display: inline-block; width: 18px; height: 2px; background: rgba(255,255,255,.4); border-radius: 2px; }
+    .legal-hero h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.12; margin-bottom: 14px; }
+    .legal-hero p { color: rgba(255,255,255,.75); font-size: .97rem; }
+    .legal-hero .update-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); font-size: .83rem; color: rgba(255,255,255,.85); backdrop-filter: blur(8px); }
+    .update-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); animation: pulse-dot 2s ease infinite; }
+    .legal-layout { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: start; padding: 56px 0 72px; }
+    .legal-toc { position: sticky; top: 88px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+    .legal-toc-title { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--gold-light); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .legal-toc-title::before { content: ''; display: inline-block; width: 14px; height: 2px; background: var(--gold); border-radius: 2px; }
+    .legal-toc nav { display: grid; gap: 2px; }
+    .legal-toc a { display: flex; align-items: center; padding: 8px 10px; border-radius: 10px; font-size: .85rem; color: var(--muted); font-weight: 500; transition: background .18s ease, color .18s ease; line-height: 1.4; min-height: 36px; }
+    .legal-toc a:hover { background: var(--surface-2); color: var(--gold-light); }
+    .legal-toc a.active { background: var(--surface-2); color: var(--gold-light); font-weight: 700; }
+    .legal-content { min-width: 0; }
+    .legal-section { margin-bottom: 48px; scroll-margin-top: 100px; }
+    .legal-section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .legal-section-num { width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; font-size: .82rem; font-weight: 800; color: var(--gold-light); flex-shrink: 0; }
+    .legal-section h2 { font-family: 'DM Sans', system-ui, sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--text); letter-spacing: -.01em; margin: 0; }
+    .legal-section p { color: var(--muted); font-size: .96rem; line-height: 1.75; margin-bottom: 12px; }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-section strong { color: var(--text); font-weight: 700; }
+    .legal-subsection { margin: 20px 0 16px; }
+    .legal-subsection-title { font-size: .92rem; font-weight: 800; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .legal-subsection-title::before { content: ''; display: inline-block; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; }
+    .legal-list { list-style: none; display: grid; gap: 8px; margin: 10px 0 14px; padding-left: 4px; }
+    .legal-list li { display: flex; gap: 10px; color: var(--muted); font-size: .95rem; line-height: 1.65; }
+    .legal-list li::before { content: '–'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .legal-highlight { background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; margin: 14px 0; font-size: .93rem; color: var(--text-2); line-height: 1.65; }
+    .legal-warning  { background: rgba(196,77,77,.07); border: 1px solid rgba(196,77,77,.2); border-left: 4px solid var(--danger); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; margin: 14px 0; font-size: .93rem; color: #e8a0a0; font-weight: 600; line-height: 1.65; }
+    .legal-success  { background: rgba(42,157,111,.08); border: 1px solid rgba(42,157,111,.2); border-left: 4px solid var(--success); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; margin: 14px 0; font-size: .93rem; color: #4ecca3; font-weight: 600; line-height: 1.65; }
+    .bases-grid { display: grid; gap: 12px; margin: 16px 0; }
+    .base-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; box-shadow: var(--shadow-sm); transition: border-color .18s ease, box-shadow .18s ease; }
+    .base-card:hover { border-color: var(--gold-line); box-shadow: var(--shadow); }
+    .base-card-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; flex-shrink: 0; font-size: 1rem; }
+    .base-card-body { min-width: 0; }
+    .base-card-title { font-size: .9rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .base-card-desc  { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .rights-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    .right-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; color: var(--muted); line-height: 1.5; transition: border-color .18s ease, background .18s ease; }
+    .right-item:hover { background: var(--surface-2); border-color: var(--gold-line); }
+    .right-item::before { content: '✓'; color: var(--success); font-weight: 800; font-size: .85rem; flex-shrink: 0; margin-top: 1px; }
+    .legal-sep { height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); margin: 40px 0; }
+    @media (max-width: 900px) { .legal-layout { grid-template-columns: 1fr; } .legal-toc { position: static; } .rights-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="home.html" class="brand" aria-label="OdontoCysto AI — página inicial">
+        <div class="brand-mark" aria-hidden="true">OC</div>
+        <div class="brand-text"><strong>OdontoCysto AI</strong><span>Apoio ao diagnóstico em Odontologia</span></div>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="home.html">Home</a>
+        <a href="home.html#sobre">Sobre</a>
+        <a href="home.html#suporte">Contato</a>
+        <button class="btn btn-primary" data-open-diagnostico>Diagnóstico AI</button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer-priv">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="nav-drawer-priv" aria-label="Menu mobile">
+      <a href="home.html">Home</a>
+      <a href="home.html#sobre">Sobre</a>
+      <a href="home.html#suporte">Contato</a>
+      <button class="drawer-cta" data-open-diagnostico>✦ Diagnóstico AI</button>
+    </nav>
+  </header>
+
+  <div class="legal-hero" role="banner">
+    <div class="hero-bg-decor" aria-hidden="true">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-grid-lines"></div>
+    </div>
+    <div class="container legal-hero-inner">
+      <div class="kicker">Documentos legais</div>
+      <h1>Política de Privacidade</h1>
+      <p>Como coletamos, usamos e protegemos seus dados no OdontoCysto AI.</p>
+      <div class="update-badge"><span class="update-dot" aria-hidden="true"></span>Última atualização: 19/04/2026</div>
+    </div>
+  </div>
+
+  <main id="conteudo-principal">
+    <div class="container">
+      <div class="legal-layout">
+
+        <aside class="legal-toc" aria-label="Sumário da política de privacidade">
+          <div class="legal-toc-title">Sumário</div>
+          <nav>
+            <a href="#sec-1">1. Controlador dos dados</a>
+            <a href="#sec-2">2. Dados coletados</a>
+            <a href="#sec-3">3. Finalidades do tratamento</a>
+            <a href="#sec-4">4. Bases legais</a>
+            <a href="#sec-5">5. Radiografias e dados sensíveis</a>
+            <a href="#sec-6">6. Compartilhamento de dados</a>
+            <a href="#sec-7">7. Armazenamento e retenção</a>
+            <a href="#sec-8">8. Segurança da informação</a>
+            <a href="#sec-9">9. Direitos do titular</a>
+            <a href="#sec-10">10. Cookies</a>
+            <a href="#sec-11">11. Menores de idade</a>
+            <a href="#sec-12">12. Atualizações</a>
+            <a href="#sec-13">13. Contato</a>
+          </nav>
+        </aside>
+
+        <article class="legal-content">
+          <div class="legal-highlight">Esta Política de Privacidade descreve como o OdontoCysto AI coleta, utiliza, armazena e protege dados pessoais e dados sensíveis dos Usuários, em conformidade com a LGPD (Lei nº 13.709/2018). Ao utilizar o Sistema, você declara ter lido e concordado com esta Política.</div>
+
+          <section class="legal-section" id="sec-1">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">1</div><h2>Controlador dos dados</h2></div>
+            <p>O responsável pelo tratamento dos dados pessoais (Controlador) é o Desenvolvedor do OdontoCysto AI, identificado nos dados de contato disponibilizados no próprio Site.</p>
+            <p>Em caso de dúvidas sobre o tratamento de dados, entre em contato pelo e-mail: <strong>[E-MAIL DE CONTATO / DPO]</strong>.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-2">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">2</div><h2>Quais dados são coletados</h2></div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">2.1. Dados de cadastro (quando aplicável)</div>
+              <ul class="legal-list">
+                <li>Nome completo</li>
+                <li>E-mail</li>
+                <li>Instituição de vínculo (faculdade, clínica, etc.)</li>
+                <li>Área de atuação (ex.: odontologia, TI, estudante)</li>
+              </ul>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">2.2. Dados de navegação</div>
+              <ul class="legal-list">
+                <li>Endereço IP</li>
+                <li>Data e hora de acesso</li>
+                <li>Tipo e versão do navegador</li>
+                <li>Páginas acessadas, tempo de permanência e interações no Site</li>
+                <li>Cookies e identificadores de sessão</li>
+              </ul>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">2.3. Radiografias e dados de exames enviados</div>
+              <ul class="legal-list">
+                <li>Imagens de radiografias odontológicas enviadas pelo Usuário para análise</li>
+                <li>Metadados técnicos dos arquivos (formato, tamanho, data de envio)</li>
+                <li>Eventuais informações textuais associadas ao exame</li>
+              </ul>
+              <div class="legal-warning" role="note">Esses dados podem conter dados pessoais sensíveis relacionados à saúde quando for possível identificar pacientes a partir das imagens, metadados ou descrições fornecidas.</div>
+            </div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-3">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">3</div><h2>Finalidades do tratamento de dados</h2></div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">3.1. Uso do Sistema e prestação do serviço</div>
+              <ul class="legal-list">
+                <li>Permitir o acesso e o funcionamento do OdontoCysto AI.</li>
+                <li>Processar as radiografias enviadas e exibir os resultados ao Usuário.</li>
+                <li>Armazenar radiografias para permitir histórico de análises.</li>
+              </ul>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">3.2. Comunicação com o Usuário</div>
+              <ul class="legal-list">
+                <li>Responder a dúvidas, solicitações e contatos.</li>
+                <li>Enviar comunicações relacionadas ao funcionamento do Sistema.</li>
+              </ul>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">3.3. Melhoria do Sistema e pesquisa</div>
+              <ul class="legal-list">
+                <li>Analisar estatísticas de uso para melhorar a experiência do Usuário.</li>
+                <li>Utilizar dados, preferencialmente anonimizados, para melhoria contínua dos modelos de IA.</li>
+              </ul>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">3.4. Cumprimento de obrigações legais</div>
+              <ul class="legal-list">
+                <li>Atender a obrigações legais, regulatórias e ordens de autoridades competentes.</li>
+              </ul>
+            </div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-4">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">4</div><h2>Bases legais utilizadas</h2></div>
+            <p>De acordo com a LGPD, utilizamos diferentes bases legais para tratar dados:</p>
+            <div class="bases-grid">
+              <div class="base-card"><div class="base-card-icon" aria-hidden="true">📄</div><div class="base-card-body"><div class="base-card-title">Execução de contrato</div><div class="base-card-desc">Quando o tratamento é necessário para disponibilizar o OdontoCysto AI e suas funcionalidades.</div></div></div>
+              <div class="base-card"><div class="base-card-icon" aria-hidden="true">⚖️</div><div class="base-card-body"><div class="base-card-title">Obrigação legal ou regulatória</div><div class="base-card-desc">Quando precisamos armazenar determinados dados ou prestar informações a autoridades competentes.</div></div></div>
+              <div class="base-card"><div class="base-card-icon" aria-hidden="true">🛡️</div><div class="base-card-body"><div class="base-card-title">Legítimo interesse do Controlador</div><div class="base-card-desc">Para análise de uso, melhoria do Sistema, prevenção de fraude e segurança.</div></div></div>
+              <div class="base-card"><div class="base-card-icon" aria-hidden="true">✅</div><div class="base-card-body"><div class="base-card-title">Consentimento do titular</div><div class="base-card-desc">Especialmente para tratamento de dados sensíveis de saúde, quando exigido pela legislação.</div></div></div>
+            </div>
+            <div class="legal-highlight">Quando o tratamento se basear em consentimento, você poderá revogá-lo a qualquer momento, sem afetar os tratamentos já realizados.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-5">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">5</div><h2>Tratamento de radiografias e dados sensíveis de saúde</h2></div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">5.1. Responsabilidade do Usuário</div>
+              <p>Ao enviar radiografias ao OdontoCysto AI, o Usuário declara que possui autorização para utilizar as imagens e que adotou medidas para remover dados pessoais diretamente identificáveis dos arquivos.</p>
+              <div class="legal-warning" role="note">O Usuário é responsável por garantir que o compartilhamento das radiografias não viole a privacidade, o sigilo profissional ou direitos de personalidade dos pacientes.</div>
+            </div>
+            <div class="legal-subsection">
+              <div class="legal-subsection-title">5.2. Forma de uso e armazenamento</div>
+              <ul class="legal-list">
+                <li>Processamento pelo modelo de IA e exibição dos resultados ao Usuário.</li>
+                <li>Armazenamento em banco de dados próprio, com controles de segurança.</li>
+                <li>Pesquisa interna, teste e melhoria dos modelos de IA, preferencialmente mediante anonimização.</li>
+              </ul>
+            </div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-6">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">6</div><h2>Compartilhamento de dados</h2></div>
+            <div class="legal-success" role="note">Não vendemos dados pessoais. Os dados poderão ser compartilhados apenas nas hipóteses abaixo, com observância do princípio da minimização de dados.</div>
+            <ul class="legal-list">
+              <li><strong>Prestadores de serviço de tecnologia:</strong> empresas que fornecem hospedagem, armazenamento em nuvem e outros serviços, sujeitas a obrigações de confidencialidade e segurança.</li>
+              <li><strong>Parceiros acadêmicos (quando aplicável):</strong> com dados preferencialmente anonimizados ou pseudoanonimizados.</li>
+              <li><strong>Autoridades públicas:</strong> quando houver obrigação legal, regulatória ou ordem judicial.</li>
+              <li><strong>Defesa de direitos:</strong> em processos judiciais, administrativos ou arbitrais.</li>
+            </ul>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-7">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">7</div><h2>Armazenamento e prazo de retenção</h2></div>
+            <p>Os dados serão armazenados em ambientes controlados e seguros, podendo estar localizados no Brasil ou no exterior, de acordo com a LGPD.</p>
+            <ul class="legal-list">
+              <li><strong>Dados de cadastro:</strong> enquanto durar a relação com o Usuário e pelo prazo necessário ao cumprimento de obrigações legais.</li>
+              <li><strong>Dados de navegação:</strong> pelo tempo necessário para análise estatística, segurança e melhoria do Sistema.</li>
+              <li><strong>Radiografias enviadas:</strong> armazenadas pelo período necessário para viabilizar o uso do Sistema. O titular poderá solicitar eliminação, anonimização ou bloqueio, quando cabível.</li>
+            </ul>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-8">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">8</div><h2>Segurança da informação</h2></div>
+            <p>Adotamos medidas técnicas e organizacionais de segurança para proteger os dados contra acessos não autorizados, destruição, perda, alteração ou difusão indevida, incluindo:</p>
+            <ul class="legal-list">
+              <li>Armazenamento em banco de dados com controle de acesso restrito.</li>
+              <li>Autenticação de usuários autorizados para acesso aos sistemas internos.</li>
+              <li>Utilização de métodos de proteção contra acessos não autorizados e malwares.</li>
+              <li>Registro de logs de acesso e políticas internas de confidencialidade.</li>
+            </ul>
+            <div class="legal-warning" role="note">Nenhum sistema é totalmente imune a incidentes. Em caso de incidente de segurança relevante, serão adotadas as medidas de resposta cabíveis, incluindo comunicação à autoridade de proteção de dados e aos titulares afetados.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-9">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">9</div><h2>Direitos do titular de dados</h2></div>
+            <p>Nos termos da LGPD, o titular de dados pessoais pode exercer, entre outros, os seguintes direitos:</p>
+            <div class="rights-grid" role="list">
+              <div class="right-item" role="listitem">Confirmação da existência de tratamento</div>
+              <div class="right-item" role="listitem">Acesso aos dados pessoais</div>
+              <div class="right-item" role="listitem">Correção de dados incompletos, inexatos ou desatualizados</div>
+              <div class="right-item" role="listitem">Anonimização, bloqueio ou eliminação de dados desnecessários</div>
+              <div class="right-item" role="listitem">Portabilidade dos dados, observadas normas da autoridade nacional</div>
+              <div class="right-item" role="listitem">Eliminação dos dados tratados com base no consentimento</div>
+              <div class="right-item" role="listitem">Informação sobre compartilhamento com terceiros</div>
+              <div class="right-item" role="listitem">Revogação do consentimento, quando esta for a base legal utilizada</div>
+            </div>
+            <div class="legal-highlight">Para exercer seus direitos, entre em contato pelo e-mail: <strong>[E-MAIL DE CONTATO / DPO]</strong>, informando detalhes que facilitem a localização dos dados.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-10">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">10</div><h2>Cookies e tecnologias semelhantes</h2></div>
+            <p>O OdontoCysto AI poderá utilizar cookies e tecnologias similares para lembrar preferências do Usuário, melhorar a experiência de navegação e gerar estatísticas de uso e desempenho.</p>
+            <p>Você pode configurar seu navegador para bloquear cookies, porém a desativação de cookies essenciais pode comprometer o funcionamento de partes do Sistema.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-11">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">11</div><h2>Menores de idade</h2></div>
+            <div class="legal-warning" role="note">O OdontoCysto AI não é projetado para uso autônomo por menores de 18 anos.</div>
+            <p>Se o tratamento envolver dados de pacientes menores de idade em radiografias enviadas por profissionais, caberá ao profissional garantir que possui legitimidade e, quando necessário, o consentimento adequado de pais ou responsáveis.</p>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-12">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">12</div><h2>Atualizações desta Política</h2></div>
+            <p>Esta Política de Privacidade poderá ser modificada a qualquer momento para refletir alterações legislativas, regulatórias, tecnológicas ou de funcionamento do OdontoCysto AI.</p>
+            <div class="legal-highlight">A versão atualizada será sempre disponibilizada no próprio Site. O uso continuado do Sistema após alterações será interpretado como ciência e concordância com a nova versão.</div>
+          </section>
+          <div class="legal-sep" aria-hidden="true"></div>
+
+          <section class="legal-section" id="sec-13">
+            <div class="legal-section-header"><div class="legal-section-num" aria-hidden="true">13</div><h2>Contato</h2></div>
+            <p>Em caso de dúvidas sobre esta Política ou para exercer seus direitos, entre em contato:</p>
+            <div class="legal-highlight">📧 <strong>[E-MAIL DE CONTATO / RESPONSÁVEL PELO TRATAMENTO / DPO]</strong></div>
+            <p>Você também pode utilizar o <a href="home.html#suporte" style="color:var(--gold-light);font-weight:700">formulário de contato</a> disponível na página principal do OdontoCysto AI.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div><strong>OdontoCysto AI</strong><br /><span class="tiny">Projeto acadêmico de apoio ao diagnóstico.</span></div>
+      <nav aria-label="Links do rodapé" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="politica-de-privacidade.html" style="color:var(--gold-light);font-weight:700">Política de Privacidade</a>
+        <a href="home.html#suporte">Contato</a>
+        <a href="home.html#referencias">Referências</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js"></script>
+  <script>
+    const sections = document.querySelectorAll('.legal-section');
+    const tocLinks  = document.querySelectorAll('.legal-toc a');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.legal-toc a[href="#${entry.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico AI — OdontoCysto AI</title>
+  <meta name="description" content="Ferramenta de diagnóstico de cistos odontogênicos por inteligência artificial. Envie radiografias e receba sugestões diagnósticas estruturadas." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #06091c; }
+
+    .diag-page-hero {
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse 55% 70% at 100% 0%, rgba(25,50,140,.55) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 45% at 0% 100%, rgba(8,16,60,.70) 0%, transparent 55%),
+        linear-gradient(168deg, #05071a 0%, #080d26 50%, #0a1232 100%);
+      padding: 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 100%);
+    }
+    .hero-orb-deep { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px); }
+    .hero-orb-deep.a { width: 600px; height: 600px; opacity: .12; background: radial-gradient(circle, rgba(50,100,220,1), transparent 70%); top: -180px; right: -100px; }
+    .hero-orb-deep.b { width: 300px; height: 300px; opacity: .08; background: radial-gradient(circle, rgba(201,168,76,1), transparent 70%); bottom: -60px; left: 15%; }
+
+    .diag-hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto; gap: 0; min-height: 220px; }
+    .diag-hero-left { padding: 52px 48px 48px 0; display: flex; flex-direction: column; justify-content: space-between; border-right: 1px solid rgba(255,255,255,.055); }
+
+    .diag-breadcrumb { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: .68rem; color: rgba(255,255,255,.28); letter-spacing: .06em; margin-bottom: 22px; }
+    .diag-breadcrumb a { color: rgba(255,255,255,.28); transition: color .18s; }
+    .diag-breadcrumb a:hover { color: rgba(255,255,255,.65); }
+    .diag-breadcrumb-sep { color: rgba(255,255,255,.15); }
+    .diag-breadcrumb-current { color: rgba(160,190,255,.6); }
+
+    .diag-hero-title-block { flex: 1; }
+    .diag-hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: .64rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(120,160,255,.55); margin-bottom: 16px; }
+    .diag-hero-eyebrow::before { content: ''; display: inline-block; width: 16px; height: 1px; background: rgba(120,160,255,.4); border-radius: 1px; }
+    .diag-hero-h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(2rem, 3.5vw, 3.1rem); line-height: 1.1; letter-spacing: -.01em; color: rgba(255,255,255,.95); margin-bottom: 14px; }
+    .diag-hero-h1 em { font-style: italic; color: rgba(200,220,255,.8); font-weight: 400; }
+    .diag-hero-desc { font-size: .94rem; line-height: 1.72; color: rgba(255,255,255,.42); max-width: 560px; }
+
+    .diag-hero-bottom { display: flex; align-items: center; gap: 20px; padding-top: 28px; margin-top: 28px; border-top: 1px solid rgba(255,255,255,.055); flex-wrap: wrap; }
+    .diag-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+    .diag-pill.online { background: rgba(74,222,128,.07); border: 1px solid rgba(74,222,128,.2); color: rgba(74,222,128,.8); }
+    .diag-pill.online .pill-dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 2px rgba(74,222,128,.2); animation: pillPulse 2.2s ease infinite; }
+    .diag-pill.mode { background: rgba(80,120,220,.08); border: 1px solid rgba(80,120,220,.2); color: rgba(120,160,255,.75); }
+    .diag-pill.academic { background: rgba(201,168,76,.06); border: 1px solid rgba(201,168,76,.15); color: rgba(201,168,76,.6); }
+    @keyframes pillPulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(74,222,128,.5); } 50%{ box-shadow: 0 0 0 4px rgba(74,222,128,0); } }
+
+    .diag-hero-right { width: 320px; flex-shrink: 0; padding: 36px 0 36px 40px; display: flex; flex-direction: column; gap: 0; }
+    .diag-hero-right-label { font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.2); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .diag-hero-right-label::before { content: ''; display: inline-block; width: 10px; height: 1px; background: rgba(255,255,255,.15); }
+
+    .diag-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.05); border-radius: 14px; overflow: hidden; flex: 1; }
+    .diag-metric { background: rgba(6,9,28,.85); padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; transition: background .2s; }
+    .diag-metric:hover { background: rgba(15,25,60,.9); }
+    .diag-metric-label { font-family: 'JetBrains Mono', monospace; font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.22); }
+    .diag-metric-value { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 500; color: rgba(255,255,255,.82); line-height: 1; }
+    .diag-metric-value .accent { color: rgba(120,165,255,.9); }
+    .diag-metric-value .gold   { color: rgba(201,168,76,.75); }
+    .diag-metric-sub { font-size: .62rem; color: rgba(255,255,255,.2); font-family: 'JetBrains Mono', monospace; }
+    .diag-metric-bar { height: 2px; background: rgba(255,255,255,.06); border-radius: 2px; overflow: hidden; margin-top: 4px; }
+    .diag-metric-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, rgba(60,100,220,.7), rgba(100,160,255,.85)); }
+    .diag-hero-right-footer { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.05); display: flex; align-items: center; justify-content: space-between; }
+    .diag-version { font-family: 'JetBrains Mono', monospace; font-size: .6rem; color: rgba(255,255,255,.18); letter-spacing: .1em; }
+    .diag-build-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(80,120,220,.5); }
+
+    .diag-body { padding: 48px 0 80px; }
+    .diag-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+    .diag-panel { display: flex; flex-direction: column; gap: 20px; }
+
+    .diag-card { background: #0c1235; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; overflow: hidden; transition: border-color .22s; }
+    .diag-card:hover { border-color: rgba(255,255,255,.14); }
+    .diag-card-header { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid rgba(255,255,255,.06); background: rgba(255,255,255,.02); }
+    .diag-step-num { width: 28px; height: 28px; border-radius: 8px; background: rgba(80,120,220,.18); border: 1px solid rgba(80,120,220,.3); display: grid; place-items: center; font-size: .72rem; font-weight: 800; color: rgba(160,190,255,.9); flex-shrink: 0; }
+    .diag-card-header h2 { font-size: .95rem; font-weight: 700; color: rgba(255,255,255,.88); margin: 0; font-family: 'DM Sans', sans-serif; letter-spacing: normal; }
+    .diag-card-header .diag-card-tag { margin-left: auto; font-size: .66rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(160,190,255,.4); }
+    .diag-card-body { padding: 22px; }
+
+    .diag-upload { border: 1.5px dashed rgba(80,120,220,.35); border-radius: 14px; background: rgba(80,120,220,.04); padding: 32px 24px; text-align: center; cursor: pointer; transition: background .2s, border-color .2s; }
+    .diag-upload:hover, .diag-upload.dragover { background: rgba(80,120,220,.09); border-color: rgba(100,150,255,.6); }
+    .diag-upload input { display: none; }
+    .diag-upload-icon { color: rgba(120,160,255,.7); margin: 0 auto 14px; display: block; transition: transform .2s; }
+    .diag-upload:hover .diag-upload-icon { transform: translateY(-3px); }
+    .diag-upload strong { display: block; color: rgba(255,255,255,.82); font-size: .94rem; font-weight: 600; margin-bottom: 6px; }
+    .diag-upload small  { color: rgba(255,255,255,.35); font-size: .78rem; }
+
+    .diag-preview { border-radius: 12px; border: 1px solid rgba(255,255,255,.07); background: rgba(255,255,255,.02); padding: 14px; min-height: 110px; display: flex; align-items: center; justify-content: center; margin-top: 16px; }
+    .diag-upload-status { font-size: .78rem; margin-top: 8px; color: rgba(255,255,255,.38); min-height: 1.2em; }
+    .diag-upload-status.ok  { color: #4ade80; }
+    .diag-upload-status.err { color: #f87171; }
+
+    .diag-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .diag-field  { display: flex; flex-direction: column; gap: 6px; }
+    .diag-field.full { grid-column: 1 / -1; }
+    .diag-label { font-size: .72rem; font-weight: 800; color: rgba(160,190,255,.55); letter-spacing: .1em; text-transform: uppercase; }
+    .diag-input { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 11px 14px; color: rgba(255,255,255,.88); font-size: .92rem; font-family: inherit; width: 100%; transition: border-color .2s, box-shadow .2s; min-height: 44px; }
+    .diag-input::placeholder { color: rgba(255,255,255,.22); }
+    .diag-input:focus { outline: none; border-color: rgba(80,120,220,.6); box-shadow: 0 0 0 4px rgba(80,120,220,.1); }
+    .diag-input option { background: #0c1235; color: #fff; }
+
+    .diag-actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+    .diag-btn-process { display: inline-flex; align-items: center; gap: 9px; padding: 13px 28px; border-radius: 999px; border: 0; cursor: pointer; background: rgba(60,100,220,.85); border: 1px solid rgba(100,150,255,.3); color: #fff; font-size: .88rem; font-weight: 700; letter-spacing: .04em; transition: background .2s, box-shadow .2s, transform .18s; font-family: inherit; min-height: 48px; }
+    .diag-btn-process:hover { background: rgba(80,120,240,.9); box-shadow: 0 0 24px rgba(80,120,220,.3); transform: translateY(-2px); }
+    .diag-btn-process:active { transform: translateY(0); }
+    .diag-btn-process:disabled { opacity: .5; pointer-events: none; }
+
+    .diag-btn-export { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 999px; cursor: pointer; background: transparent; border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.6); font-size: .88rem; font-weight: 600; letter-spacing: .04em; transition: border-color .2s, color .2s, transform .18s; font-family: inherit; min-height: 48px; }
+    .diag-btn-export:hover { border-color: rgba(255,255,255,.3); color: rgba(255,255,255,.88); transform: translateY(-2px); }
+
+    .diag-warning { display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); border-left: 3px solid rgba(255,180,60,.35); }
+    .diag-warning-icon { color: rgba(255,180,60,.6); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .diag-warning p { font-size: .82rem; color: rgba(255,255,255,.42); line-height: 1.55; margin: 0; }
+
+    .diag-notice { padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.55); font-size: .88rem; line-height: 1.6; }
+    .diag-notice.success { background: rgba(74,222,128,.06); border-color: rgba(74,222,128,.2); color: #86efac; }
+    .diag-notice.error   { background: rgba(248,113,113,.06); border-color: rgba(248,113,113,.2); color: #fca5a5; }
+
+    .diag-explain { background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.07); border-radius: 12px; padding: 16px; }
+    .diag-explain-title { font-size: .72rem; font-weight: 800; color: rgba(160,190,255,.45); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .diag-explain-title::before { content: ''; display: inline-block; width: 14px; height: 1px; background: rgba(160,190,255,.3); border-radius: 1px; }
+    .diag-explain p { font-size: .88rem; color: rgba(255,255,255,.42); line-height: 1.68; margin: 0; }
+
+    .diag-result { position: sticky; top: 82px; display: flex; flex-direction: column; gap: 16px; }
+    .diag-result-main { background: #0c1235; border: 1px solid rgba(255,255,255,.1); border-radius: 20px; overflow: hidden; position: relative; }
+    .diag-result-main::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,.3), transparent); }
+    .diag-result-header { padding: 18px 20px 16px; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; align-items: center; justify-content: space-between; }
+    .diag-result-label { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(160,190,255,.5); }
+    .diag-result-dot   { width: 7px; height: 7px; border-radius: 50%; background: rgba(80,120,220,.6); box-shadow: 0 0 0 3px rgba(80,120,220,.12); }
+    .diag-result-body  { padding: 20px; }
+    .diag-result-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+    .diag-result-title-col { flex: 1; }
+    .diag-result-sublabel  { font-size: .68rem; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+    .diag-result-name      { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,.9); line-height: 1.3; }
+    .diag-result-prob-col  { text-align: right; flex-shrink: 0; }
+    .diag-result-prob-num  { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1; }
+    .diag-result-prob-unit { font-size: .75rem; color: rgba(255,255,255,.38); margin-top: 2px; }
+    .diag-confidence-bar   { height: 3px; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden; margin-bottom: 16px; }
+    .diag-confidence-fill  { height: 100%; border-radius: 3px; background: linear-gradient(90deg, rgba(60,100,220,.8), rgba(120,170,255,.9)); transition: width .8s cubic-bezier(.4,0,.2,1); }
+    .diag-divider { height: 1px; background: rgba(255,255,255,.06); margin: 16px 0; }
+    .diag-tags    { display: flex; flex-wrap: wrap; gap: 7px; }
+    .diag-tag { padding: 5px 11px; border-radius: 999px; background: rgba(80,120,220,.1); border: 1px solid rgba(80,120,220,.22); color: rgba(160,190,255,.8); font-size: .76rem; font-weight: 600; transition: background .18s, border-color .18s; }
+    .diag-tag:hover { background: rgba(80,120,220,.18); border-color: rgba(100,150,255,.4); }
+    .diag-result-notice { margin: 16px 20px 0; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); color: rgba(255,255,255,.38); font-size: .80rem; line-height: 1.55; }
+    .diag-result-warning { margin: 10px 20px 20px; display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.02); border: 1px solid rgba(255,255,255,.06); border-left: 2px solid rgba(255,180,60,.3); }
+    .diag-result-warning p { font-size: .78rem; color: rgba(255,255,255,.38); margin: 0; line-height: 1.55; }
+
+    .diag-coming { background: #0c1235; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; padding: 18px 20px; }
+    .diag-coming-label { font-size: .68rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(160,190,255,.4); display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .diag-coming-label::before { content: ''; display: inline-block; width: 14px; height: 1px; background: rgba(160,190,255,.25); border-radius: 1px; }
+    .diag-coming-list { display: flex; flex-direction: column; gap: 10px; }
+    .diag-coming-item { display: flex; align-items: center; gap: 10px; font-size: .82rem; color: rgba(255,255,255,.45); }
+    .diag-coming-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(80,120,220,.5); flex-shrink: 0; }
+
+    .diag-section { padding: 60px 0 0; }
+    .diag-section-title { margin-bottom: 28px; }
+    .diag-section-kicker { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: rgba(160,190,255,.5); display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .diag-section-kicker::before { content: ''; display: inline-block; width: 20px; height: 1px; background: rgba(160,190,255,.3); border-radius: 1px; }
+    .diag-section-title h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.6rem,2.8vw,2.4rem); font-weight: 300; color: rgba(255,255,255,.9); margin-bottom: 10px; }
+    .diag-section-title p { color: rgba(255,255,255,.45); line-height: 1.7; max-width: 720px; }
+
+    .diag-cards-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .diag-info-card { background: #0c1235; border: 1px solid rgba(255,255,255,.07); border-radius: 16px; padding: 22px; transition: border-color .22s, transform .22s, box-shadow .22s; position: relative; overflow: hidden; }
+    .diag-info-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(80,120,220,.2), transparent); opacity: 0; transition: opacity .22s; }
+    .diag-info-card:hover { border-color: rgba(80,120,220,.3); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+    .diag-info-card:hover::after { opacity: 1; }
+    .diag-info-card-icon { font-size: 1.4rem; margin-bottom: 14px; display: block; }
+    .diag-info-card h3 { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,.85); margin-bottom: 8px; }
+    .diag-info-card p  { font-size: .88rem; color: rgba(255,255,255,.42); line-height: 1.65; }
+
+    .diag-about { padding: 48px 0 80px; }
+
+    @media (max-width: 1024px) {
+      .diag-hero-inner { grid-template-columns: 1fr; }
+      .diag-hero-left  { border-right: none; border-bottom: 1px solid rgba(255,255,255,.055); padding: 40px 0 32px; }
+      .diag-hero-right { width: 100%; padding: 28px 0 36px; }
+      .diag-layout     { grid-template-columns: 1fr; }
+      .diag-result     { position: static; }
+      .diag-cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .diag-fields     { grid-template-columns: 1fr; }
+      .diag-cards-grid { grid-template-columns: 1fr; }
+      .diag-metrics    { grid-template-columns: 1fr 1fr; }
+      .diag-result-prob-num { font-size: 1.6rem; }
+      .diag-hero-left  { padding: 32px 0 28px; }
+      .diag-actions    { flex-direction: column; }
+      .diag-btn-process, .diag-btn-export { width: 100%; justify-content: center; }
+    }
+    @keyframes progPulse { from { width: 58%; opacity: .7; } to { width: 82%; opacity: 1; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="home.html" class="brand" aria-label="OdontoCysto AI — página principal">
+        <div class="brand-mark" aria-hidden="true">OC</div>
+        <div class="brand-text">
+          <strong>OdontoCysto AI</strong>
+          <span>Plataforma acadêmica</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Menu da página de diagnóstico">
+        <a href="home.html">Home</a>
+        <a href="home.html#sobre">Sobre</a>
+        <a href="home.html#suporte">Contato</a>
+        <button class="btn btn-outline" data-open-home>← Voltar para Home</button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer-diag">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="nav-drawer-diag" aria-label="Menu mobile">
+      <a href="home.html">Home</a>
+      <a href="home.html#sobre">Sobre</a>
+      <a href="home.html#suporte">Contato</a>
+      <button class="drawer-cta" data-open-home>← Voltar para Home</button>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <div class="diag-page-hero" role="banner" aria-label="Diagnóstico AI — cabeçalho">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-orb-deep a" aria-hidden="true"></div>
+      <div class="hero-orb-deep b" aria-hidden="true"></div>
+      <div class="container">
+        <div class="diag-hero-inner">
+          <div class="diag-hero-left">
+            <nav class="diag-breadcrumb" aria-label="Caminho de navegação">
+              <a href="home.html">OdontoCysto AI</a>
+              <span class="diag-breadcrumb-sep" aria-hidden="true">/</span>
+              <span class="diag-breadcrumb-current" aria-current="page">Diagnóstico AI</span>
+            </nav>
+            <div class="diag-hero-title-block">
+              <div class="diag-hero-eyebrow" aria-hidden="true">Módulo de análise clínica</div>
+              <h1 class="diag-hero-h1">Diagnóstico assistido por<br><em>inteligência artificial</em></h1>
+              <p class="diag-hero-desc">Submeta radiografias odontológicas e dados clínicos para receber sugestões diagnósticas estruturadas, com estimativas probabilísticas e explicação de interpretabilidade. Uso exclusivamente acadêmico.</p>
+            </div>
+            <div class="diag-hero-bottom">
+              <div class="diag-pill online" role="status" aria-label="Sistema operacional">
+                <span class="pill-dot" aria-hidden="true"></span>Sistema operacional
+              </div>
+              <div class="diag-pill mode">Modo diagnóstico</div>
+              <div class="diag-pill academic">Protótipo acadêmico</div>
+            </div>
+          </div>
+
+          <div class="diag-hero-right" aria-label="Métricas do sistema">
+            <div class="diag-hero-right-label" aria-hidden="true">Parâmetros do sistema</div>
+            <div class="diag-metrics" role="group" aria-label="Dados técnicos">
+              <div class="diag-metric">
+                <div class="diag-metric-label">Cistos mapeados</div>
+                <div class="diag-metric-value"><span class="accent">06</span></div>
+                <div class="diag-metric-sub">tipos odontogênicos</div>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-label">Acurácia média</div>
+                <div class="diag-metric-value"><span class="accent">94</span><span style="font-size:.7rem;color:rgba(255,255,255,.4)">%</span></div>
+                <div class="diag-metric-bar"><div class="diag-metric-bar-fill" style="width:94%"></div></div>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-label">Formatos aceitos</div>
+                <div class="diag-metric-value" style="font-size:.85rem;color:rgba(160,190,255,.75)">JPG · PNG</div>
+                <div class="diag-metric-sub">até 5 MB por arquivo</div>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-label">Tempo de resposta</div>
+                <div class="diag-metric-value"><span class="accent">&lt; 2</span><span style="font-size:.7rem;color:rgba(255,255,255,.4)"> s</span></div>
+                <div class="diag-metric-sub">estimativa média</div>
+              </div>
+              <div class="diag-metric" style="grid-column:1/-1">
+                <div class="diag-metric-label">Modelo ativo</div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                  <div class="diag-metric-value" style="font-size:.88rem"><span class="gold">OC</span><span style="color:rgba(255,255,255,.4)">/</span><span style="color:rgba(255,255,255,.7)">3 — Build 2026.04</span></div>
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <div style="width:5px;height:5px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px rgba(74,222,128,.2)"></div>
+                    <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(74,222,128,.6);letter-spacing:.1em">ONLINE</span>
+                  </div>
+                </div>
+                <div class="diag-metric-bar" style="margin-top:8px"><div class="diag-metric-bar-fill" style="width:72%;animation:progPulse 3s ease-in-out infinite alternate"></div></div>
+              </div>
+            </div>
+            <div class="diag-hero-right-footer">
+              <span class="diag-version">v2.4.1 — acadêmico</span>
+              <div class="diag-build-dot" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diag-body">
+      <div class="container">
+        <div class="diag-layout">
+
+          <div class="diag-panel">
+
+            <section class="diag-card" aria-labelledby="step1-title">
+              <div class="diag-card-header">
+                <div class="diag-step-num" aria-hidden="true">1</div>
+                <h2 id="step1-title">Upload do exame</h2>
+                <span class="diag-card-tag">JPG · PNG · 5MB</span>
+              </div>
+              <div class="diag-card-body">
+                <div class="diag-upload" data-upload role="button" tabindex="0" aria-label="Clique ou arraste uma radiografia para análise">
+                  <svg class="diag-upload-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                  <strong>Clique para selecionar ou arraste aqui</strong>
+                  <small>Radiografias digitais nos formatos JPG ou PNG (máx. 5MB)</small>
+                  <input type="file" data-upload-input accept=".jpg,.jpeg,.png" aria-label="Enviar imagem da radiografia" />
+                </div>
+                <p class="diag-upload-status" data-upload-text aria-live="polite"></p>
+                <div class="diag-preview" role="img" aria-label="Pré-visualização da radiografia enviada">
+                  <img id="preview-exame" alt="Pré-visualização do exame enviado" style="max-width:100%;max-height:240px;display:none;border-radius:10px;" />
+                  <span id="preview-placeholder" style="font-size:.8rem;color:rgba(255,255,255,.25)">Nenhuma imagem selecionada</span>
+                </div>
+                <p id="status-analise" style="font-size:.78rem;color:rgba(255,255,255,.3);margin-top:8px" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="diag-card" aria-labelledby="step2-title">
+              <div class="diag-card-header">
+                <div class="diag-step-num" aria-hidden="true">2</div>
+                <h2 id="step2-title">Dados clínicos</h2>
+                <span class="diag-card-tag">Obrigatório</span>
+              </div>
+              <div class="diag-card-body">
+                <div class="diag-fields">
+                  <div class="diag-field">
+                    <label class="diag-label" for="idade">Idade</label>
+                    <input id="idade" class="diag-input" type="number" min="0" max="120" placeholder="Ex.: 35" aria-required="true" />
+                  </div>
+                  <div class="diag-field">
+                    <label class="diag-label" for="sexo">Sexo</label>
+                    <select id="sexo" class="diag-input" aria-required="true">
+                      <option value="">Selecione</option>
+                      <option value="Feminino">Feminino</option>
+                      <option value="Masculino">Masculino</option>
+                      <option value="Não informado">Não informado</option>
+                    </select>
+                  </div>
+                  <div class="diag-field">
+                    <label class="diag-label" for="localizacao">Localização da lesão</label>
+                    <input id="localizacao" class="diag-input" type="text" placeholder="Ex.: mandíbula posterior" aria-required="true" />
+                  </div>
+                  <div class="diag-field">
+                    <label class="diag-label" for="sintomas">Sinais / sintomas</label>
+                    <input id="sintomas" class="diag-input" type="text" placeholder="Ex.: dor, aumento de volume" />
+                  </div>
+                  <div class="diag-field full">
+                    <label class="diag-label" for="hist">Histórico clínico</label>
+                    <textarea id="hist" class="diag-input" rows="4" placeholder="Resumo clínico do caso"></textarea>
+                  </div>
+                </div>
+                <div class="diag-actions" style="margin-top:18px">
+                  <button class="diag-btn-process" data-process aria-label="Processar radiografia com inteligência artificial">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Processar com IA
+                  </button>
+                  <button class="diag-btn-export" id="btn-exportar" aria-label="Exportar relatório do diagnóstico">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Exportar relatório
+                  </button>
+                </div>
+                <div class="diag-warning" style="margin-top:16px" role="note">
+                  <span class="diag-warning-icon" aria-hidden="true">⚠</span>
+                  <p>Ferramenta de apoio à decisão. Não substitui exame histopatológico nem julgamento clínico.</p>
+                </div>
+                <div class="diag-notice" data-status style="margin-top:12px" aria-live="polite">
+                  Envie a imagem, preencha os campos obrigatórios e clique em "Processar com IA".
+                </div>
+              </div>
+            </section>
+
+            <section class="diag-card" aria-labelledby="step3-title">
+              <div class="diag-card-header">
+                <div class="diag-step-num" aria-hidden="true">3</div>
+                <h2 id="step3-title">Como o sistema chegou a esse resultado?</h2>
+              </div>
+              <div class="diag-card-body">
+                <div class="diag-explain">
+                  <div class="diag-explain-title">Interpretabilidade</div>
+                  <p data-result-explain>O resultado será explicado em linguagem simples, citando padrões radiográficos, localização, contexto clínico e possíveis fatores de atenção.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="diag-result" aria-label="Resultado do diagnóstico AI">
+            <div class="diag-result-main">
+              <div class="diag-result-header">
+                <span class="diag-result-label">Sugestão diagnóstica</span>
+                <div class="diag-result-dot" aria-hidden="true"></div>
+              </div>
+              <div class="diag-result-body">
+                <div class="diag-result-title-row">
+                  <div class="diag-result-title-col">
+                    <div class="diag-result-sublabel">Hipótese principal</div>
+                    <div class="diag-result-name" data-result-title>Aguardando processamento</div>
+                  </div>
+                  <div class="diag-result-prob-col">
+                    <div class="diag-result-prob-num" data-result-prob aria-live="polite">–</div>
+                    <div class="diag-result-prob-unit">probabilidade</div>
+                  </div>
+                </div>
+                <div class="diag-confidence-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div class="diag-confidence-fill" style="width:0%" id="conf-bar"></div>
+                </div>
+                <div class="diag-divider"></div>
+                <div class="diag-tags" data-result-tags aria-label="Tags do diagnóstico">
+                  <span class="diag-tag">Lesão radiolúcida</span>
+                  <span class="diag-tag">Margens bem delimitadas</span>
+                  <span class="diag-tag">Região posterior de mandíbula</span>
+                </div>
+              </div>
+              <div class="diag-result-notice" role="note">Aguardando processamento. Preencha os dados e clique em "Processar com IA".</div>
+              <div class="diag-result-warning" role="note">
+                <span style="color:rgba(255,180,60,.55);font-size:.9rem;flex-shrink:0" aria-hidden="true">⚠</span>
+                <p>Não substitui exame histopatológico nem julgamento profissional.</p>
+              </div>
+            </div>
+
+            <div class="diag-coming">
+              <div class="diag-coming-label">Em desenvolvimento</div>
+              <div class="diag-coming-list">
+                <div class="diag-coming-item">Exportação de laudos em PDF</div>
+                <div class="diag-coming-item">Mapa de calor sobre a imagem</div>
+                <div class="diag-coming-item">Base de casos educativos</div>
+                <div class="diag-coming-item">Modelo com maior acurácia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diag-section">
+      <div class="container">
+        <div class="diag-section-title reveal">
+          <div class="diag-section-kicker">Escopo diagnóstico</div>
+          <h2>Quais cistos serão analisados</h2>
+          <p>A ferramenta foi treinada para identificar e sugerir hipóteses diagnósticas para os seguintes cistos, com base em padrões radiográficos e dados clínicos.</p>
+        </div>
+        <div class="diag-cards-grid reveal">
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">🦷</span><h3>Cisto Dentígero</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Folicular</p><p>Associado à coroa de dentes não irrompidos, especialmente terceiros molares e caninos. Área radiolúcida bem delimitada envolvendo a coroa do dente incluso.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">🔬</span><h3>Cisto Radicular</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Periapical</p><p>O mais prevalente dos cistos odontogênicos. Origina-se no ápice de dentes com necrose pulpar, exibindo área radiolúcida periapical de bordas definidas.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">⚠️</span><h3>Queratocisto Odontogênico</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">KOC</p><p>Comportamento mais agressivo e alta taxa de recidiva. Frequente na mandíbula posterior, podendo crescer extensamente sem expansão óssea proporcional.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">📍</span><h3>Cisto Periodontal Lateral</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Periodontal lateral</p><p>Localizado na superfície lateral da raiz de dentes vitais, tipicamente na região anterior da mandíbula. Imagem radiolúcida pequena e bem delimitada.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">🧬</span><h3>Cisto Nasopalatino</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Canal nasopalatino</p><p>Cisto não odontogênico mais comum, originado no canal incisivo. Lesão radiolúcida na linha média anterior da maxila, frequentemente assintomática.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">📐</span><h3>Cisto Globulomaxilar</h3><p style="font-size:.7rem;font-weight:800;color:rgba(160,190,255,.4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px">Fissural globulomaxilar</p><p>Localizado entre as raízes do incisivo lateral e canino superiores, com aspecto em "gota invertida" e divergência das raízes adjacentes.</p></div>
+        </div>
+        <div class="diag-notice" style="margin-top:20px;max-width:900px" role="note">
+          <strong style="color:rgba(160,190,255,.7)">Importante:</strong> o escopo de análise poderá ser expandido em versões futuras do modelo, à medida que novas radiografias anotadas forem incorporadas ao treinamento.
+        </div>
+      </div>
+    </div>
+
+    <div class="diag-about">
+      <div class="container">
+        <div class="diag-section-title reveal">
+          <div class="diag-section-kicker">Sobre a IA</div>
+          <h2>Como esta inteligência artificial funciona</h2>
+          <p>Protótipo acadêmico de apoio ao diagnóstico, treinado com casos clínicos e radiográficos selecionados. Não substitui o exame histopatológico nem o julgamento profissional.</p>
+        </div>
+        <div class="diag-cards-grid reveal">
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">🧠</span><h3>Modelo em treinamento</h3><p>O modelo está sendo treinado com radiografias anotadas por especialistas, visando maior acurácia na detecção e classificação de lesões.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">🔗</span><h3>Dados considerados</h3><p>A IA correlaciona padrões da imagem com dados clínicos básicos — idade, sexo, localização e sintomas — para sugerir hipóteses diagnósticas.</p></div>
+          <div class="diag-info-card"><span class="diag-info-card-icon" aria-hidden="true">⚠️</span><h3>Limitações e uso responsável</h3><p>A ferramenta não cobre todas as patologias, não emite laudos e não deve ser usada isoladamente para tomada de decisão clínica.</p></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div><strong>OdontoCysto AI</strong><span class="tiny">Plataforma acadêmica · Não substitui a análise de um profissional da área.</span></div>
+      <nav aria-label="Links do rodapé" style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="home.html#suporte">Contato</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>

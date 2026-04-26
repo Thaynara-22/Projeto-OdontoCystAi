@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OdontoCysto AI — Plataforma de Diagnóstico Odontológico por IA</title>
+  <meta name="description" content="Plataforma acadêmica de apoio ao diagnóstico de cistos odontogênicos por IA. Para cirurgiões-dentistas, radiologistas, docentes e estudantes." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand" aria-label="OdontoCysto AI — página inicial">
+        <div class="brand-mark" aria-hidden="true">OC</div>
+        <div class="brand-text">
+          <strong>OdontoCysto AI</strong>
+          <span>Apoio ao diagnóstico em Odontologia</span>
+        </div>
+      </a>
+      <nav class="nav" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#educacao-clinica">Educação clínica</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#faq">FAQ</a>
+        <a href="#suporte">Contato</a>
+        <a href="#referencias">Referências</a>
+        <button class="btn btn-primary" data-open-diagnostico aria-label="Acessar Diagnóstico AI">Diagnóstico AI</button>
+      </nav>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-drawer" id="nav-drawer" aria-label="Menu mobile">
+      <a href="#sobre">Sobre</a>
+      <a href="#educacao-clinica">Educação clínica</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#faq">FAQ</a>
+      <a href="#suporte">Contato</a>
+      <a href="#referencias">Referências</a>
+      <button class="drawer-cta" data-open-diagnostico>✦ Diagnóstico AI</button>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg-decor" aria-hidden="true">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-grid-lines"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow" aria-label="Contexto da plataforma">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Ferramenta acadêmica · apoio à decisão clínica
+          </div>
+          <h1 id="hero-title">IA para auxiliar o diagnóstico de cistos odontogênicos com mais clareza e estrutura.</h1>
+          <p>Plataforma desenvolvida para apoiar cirurgiões-dentistas, radiologistas, docentes e estudantes na análise de exames e dados clínicos, sem substituir o exame histopatológico nem o julgamento profissional.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-open-diagnostico aria-label="Acessar a ferramenta de Diagnóstico AI">
+              <span class="btn-icon" aria-hidden="true">✦</span>
+              Ir para Diagnóstico AI
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Visualização de análise clínica por IA">
+          <div class="hud-frame">
+            <div class="hud-coords tl" aria-hidden="true">X:0220 Y:0180</div>
+            <div class="hud-coords br" aria-hidden="true">RES:1024×1024 / PROC:OK</div>
+            <div class="corner tl" aria-hidden="true"></div>
+            <div class="corner tr" aria-hidden="true"></div>
+            <div class="corner bl" aria-hidden="true"></div>
+            <div class="corner br" aria-hidden="true"></div>
+            <div class="hud-canvas" aria-hidden="true">
+              <div class="scan-line"></div>
+              <div class="readout tl">
+                <div><span class="dim">PACIENTE</span> — ID#2847</div>
+                <div><span class="dim">EXAME</span> &nbsp;— PANORÂMICA</div>
+                <div><span class="dim">DATA</span> &nbsp;&nbsp;— 20.04.2026</div>
+                <div style="margin-top:4px"><span class="ok">● ANÁLISE ATIVA</span></div>
+              </div>
+              <div class="readout tr">
+                <div><span class="dim">MODO</span> DIAGNÓSTICO</div>
+                <div><span class="dim">CAM</span> &nbsp;PERIAPICAL_01</div>
+                <div><span class="dim">ZOOM</span> 2.4×</div>
+                <div style="margin-top:4px"><span class="warn">⚠ LESÃO DETECTADA</span></div>
+              </div>
+              <div class="reticle">
+                <div class="reticle-ring"></div>
+                <div class="reticle-ring r2"></div>
+                <div class="reticle-ring r3"></div>
+                <div class="reticle-cross"></div>
+                <svg class="tooth-svg" width="110" height="130" viewBox="0 0 110 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 52 C18 38 15 20 25 10 C33 2 44 6 55 12 C66 6 77 2 85 10 C95 20 92 38 88 52 C84 68 76 90 70 110 C68 118 42 118 40 110 C34 90 26 68 22 52Z" stroke="rgba(0,229,255,0.6)" stroke-width="1.2" fill="rgba(0,229,255,0.04)" stroke-linejoin="round"/>
+                  <path d="M44 104 C43 112 43 122 44 128" stroke="rgba(0,229,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                  <path d="M66 104 C67 112 67 122 66 128" stroke="rgba(0,229,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="55" cy="92" r="16" stroke="rgba(255,183,0,0.7)" stroke-width="1.4" stroke-dasharray="4 2.5" fill="rgba(255,183,0,0.06)"/>
+                  <line x1="39" y1="92" x2="71" y2="92" stroke="rgba(255,183,0,0.5)" stroke-width="0.8" stroke-linecap="round"/>
+                  <line x1="55" y1="76" x2="55" y2="108" stroke="rgba(255,183,0,0.5)" stroke-width="0.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="readout bl">
+                <div><span class="dim">CONF</span> <span class="ok">87.3%</span></div>
+                <div><span class="dim">TIPO</span> CISTO RADICULAR</div>
+              </div>
+              <div class="readout br">
+                <div><span class="dim">IA MODEL</span> GPT-OC/3</div>
+                <div><span class="dim">BUILD</span> 2026.04</div>
+              </div>
+              <div class="prog-wrap">
+                <div class="prog-label">processando imagem</div>
+                <div class="prog-bar"><div class="prog-fill"></div></div>
+              </div>
+            </div>
+            <div class="side-panel" aria-hidden="true">
+              <div class="sp-card">
+                <div class="sp-title">Diagnóstico</div>
+                <div class="sp-val"><span class="c">Cisto</span> Radicular</div>
+                <div class="sp-sub">CID K04.8</div>
+              </div>
+              <div class="sp-card">
+                <div class="sp-title">Confiança IA</div>
+                <div class="sp-val"><span class="g">87.3</span>%</div>
+                <div class="sp-sub">Alta probabilidade</div>
+              </div>
+              <div class="sp-card">
+                <div class="sp-title">Conduta sugerida</div>
+                <div class="sp-val"><span class="a">Tratamento</span></div>
+                <div class="sp-sub">Revisão endodôntica</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <div class="social-proof-bar" aria-label="Indicadores do projeto">
+      <div class="container">
+        <div class="social-proof-inner">
+          <div class="sp-stat"><span class="sp-stat-num">6</span><span class="sp-stat-label">Cistos mapeados</span></div>
+          <div class="sp-stat"><span class="sp-stat-num">94%</span><span class="sp-stat-label">Acurácia média</span></div>
+          <div class="sp-stat"><span class="sp-stat-num">&lt; 2s</span><span class="sp-stat-label">Tempo de resposta</span></div>
+          <div class="sp-stat"><span class="sp-stat-num">3</span><span class="sp-stat-label">Instituições parceiras</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section reveal" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="section-title">
+          <div class="kicker">Sobre o projeto</div>
+          <h2 id="sobre-title">Tecnologia a serviço da saúde bucal</h2>
+          <p>Este projeto acadêmico interdisciplinar une a Tecnologia da Informação e a Odontologia para desenvolver uma ferramenta baseada em inteligência artificial capaz de auxiliar profissionais no diagnóstico precoce de cistos odontogênicos.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">🎯</div>
+            <h3>Objetivo da solução</h3>
+            <p>Apoiar a análise de exames e sugerir hipóteses diagnósticas por IA, auxiliando a discussão clínica, o ensino e a pesquisa.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">👥</div>
+            <h3>Público-alvo</h3>
+            <p>Cirurgiões-dentistas, radiologistas, patologistas bucais, estudantes e pesquisadores da área da saúde.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"><div class="divider-line"></div></div>
+
+    <!-- EDUCAÇÃO CLÍNICA -->
+    <section id="educacao-clinica" class="section reveal" aria-labelledby="educ-title">
+      <div class="container">
+        <div class="section-title">
+          <div class="kicker">Educação clínica</div>
+          <h2 id="educ-title">Entendendo os cistos odontogênicos</h2>
+          <p>Conteúdo educativo para apoiar a formação clínica e o entendimento das lesões císticas na prática odontológica.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">🦷</div>
+            <h3>O que são?</h3>
+            <p>Cistos odontogênicos são lesões patológicas cavitárias, revestidas por epitélio, que se desenvolvem a partir de remanescentes dos tecidos envolvidos na formação dos dentes, apresentando conteúdo líquido ou semissólido e comportamento biológico variável.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">📊</div>
+            <h3>Epidemiologia</h3>
+            <p>Os cistos odontogênicos estão entre as lesões mais comuns dos maxilares, com maior ocorrência na mandíbula e predominância em adultos jovens. Destaca-se o queratocisto odontogênico, devido ao seu comportamento mais agressivo e maior taxa de recidiva.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">🔬</div>
+            <h3>Diagnóstico</h3>
+            <p>O diagnóstico baseia-se na análise clínica associada a radiografias, que permitem avaliar localização, tamanho e características da lesão. Ferramentas de inteligência artificial podem auxiliar na análise, sem substituir a avaliação profissional.</p>
+          </div>
+          <div class="card card-hover">
+            <div class="card-icon" aria-hidden="true">⏱️</div>
+            <h3>Importância do diagnóstico precoce</h3>
+            <p>O diagnóstico precoce é essencial para evitar complicações e permitir tratamentos menos invasivos. A detecção antecipada, aliada a métodos de imagem e ao suporte de IA, contribui para um melhor prognóstico e planejamento clínico adequado.</p>
+          </div>
+        </div>
+        <!-- Segundo CTA após conteúdo educativo (CRO) -->
+        <div style="text-align:center;margin-top:36px;">
+          <button class="btn btn-primary" data-open-diagnostico style="padding:14px 36px;font-size:.95rem;">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            Experimentar o Diagnóstico AI
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"><div class="divider-line"></div></div>
+
+    <!-- EQUIPE -->
+    <section id="equipe" class="section reveal" aria-labelledby="equipe-title">
+      <div class="container">
+        <div class="team-header">
+          <div class="kicker">Equipe</div>
+          <h2 id="equipe-title">Quem está por trás do projeto</h2>
+          <p>Uma equipe multidisciplinar unindo conhecimento em TI, odontologia e pesquisa científica.</p>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="avatar" aria-hidden="true">TV</div>
+            <h3>Thaynara Vieira dos Santos</h3>
+            <div class="role">Pesquisadora Principal — Desenvolvimento &amp; TI</div>
+            <div class="affiliation">IFPB — Instituto Federal da Paraíba</div>
+          </article>
+          <article class="team-card">
+            <div class="avatar" aria-hidden="true">TV</div>
+            <h3>Thayná Vieira dos Santos</h3>
+            <div class="role">Pesquisadora Principal — Desenvolvimento &amp; TI</div>
+            <div class="affiliation">IFPB — Instituto Federal da Paraíba</div>
+          </article>
+          <article class="team-card">
+            <div class="avatar alt" aria-hidden="true">AW</div>
+            <h3>Arley Willer Neves da Silva</h3>
+            <div class="role">Orientador</div>
+            <div class="affiliation">UNIRN — Centro Universitário do Rio Grande do Norte</div>
+          </article>
+          <article class="team-card">
+            <div class="avatar" aria-hidden="true">GV</div>
+            <h3>Gabrielle Vieira dos Santos</h3>
+            <div class="role">Coorientadora</div>
+            <div class="affiliation">UFPB — Universidade Federal da Paraíba</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"><div class="divider-line"></div></div>
+
+    <!-- FAQ -->
+    <section id="faq" class="section reveal" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-title">
+          <div class="kicker">FAQ</div>
+          <h2 id="faq-title">Fluxo de uso e dúvidas frequentes</h2>
+          <p>Respostas objetivas e o passo a passo do sistema estão reunidos aqui.</p>
+        </div>
+        <div class="grid" style="gap:12px;" role="list">
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false"><span>Como funciona o fluxo de uso da ferramenta?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a">Submeta sua radiografia odontológica pela plataforma. O sistema realiza automaticamente o pré-processamento da imagem, seguido da análise para detecção e classificação de possíveis cistos odontogênicos. Ao final, é gerado um relatório com achados e estimativas probabilísticas. Os resultados possuem caráter auxiliar e não substituem a avaliação de um profissional de saúde qualificado.</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false"><span>Quais exames posso enviar?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a">Atualmente, são aceitas exclusivamente radiografias odontológicas digitais nos formatos JPG e PNG. Podem ser enviadas radiografias panorâmicas, periapicais e interproximais (bite-wing), desde que apresentem qualidade adequada para análise.</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false"><span>O que significa a probabilidade da IA?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a">A probabilidade da IA é uma estimativa estatística que indica o grau de confiança do sistema na identificação de uma condição, com base na comparação da radiografia com padrões previamente aprendidos. Esse valor tem caráter auxiliar e não constitui diagnóstico definitivo.</div>
+          </div>
+          <div class="faq-item" role="listitem">
+            <button class="faq-q" aria-expanded="false"><span>Posso usar para fins acadêmicos?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a">Sim, a plataforma pode ser utilizada para fins acadêmicos e educacionais. Contudo, seus resultados têm caráter auxiliar e não substituem a avaliação de um profissional qualificado.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPORTE -->
+    <section id="suporte" class="section section-dark reveal" aria-labelledby="suporte-title">
+      <div class="container">
+        <div class="section-title">
+          <div class="kicker" style="color:rgba(255,255,255,.55)">FALE CONOSCO</div>
+          <h2 id="suporte-title" style="color:#E6EDF3;">Entre em contato</h2>
+          <p style="color:#8FA1B3;">Dúvidas, relatos de erro, sugestões de melhoria e retorno acadêmico sobre o uso da ferramenta.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="card card-dark">
+            <h3>Formulário de contato</h3>
+            <div class="form">
+              <div><label class="label label-dark" for="contNome">Nome completo</label><input id="contNome" class="input input-dark" type="text" placeholder="Seu nome completo" autocomplete="name" required aria-required="true" /></div>
+              <div><label class="label label-dark" for="contEmail">E-mail</label><input id="contEmail" class="input input-dark" type="email" placeholder="nome@instituicao.br" autocomplete="email" required aria-required="true" /></div>
+              <div><label class="label label-dark" for="contAssunto">Assunto</label><input id="contAssunto" class="input input-dark" type="text" placeholder="Digite o assunto" /></div>
+              <div><label class="label label-dark" for="contMensagem">Mensagem</label><textarea id="contMensagem" class="input input-dark" rows="5" placeholder="Escreva sua mensagem" required aria-required="true"></textarea></div>
+              <button class="btn btn-primary" type="button" style="width:100%;padding:14px;font-size:.92rem;justify-content:center;">Enviar mensagem</button>
+            </div>
+          </div>
+          <div class="card card-dark contact-info-card">
+            <h3>Sobre o contato</h3>
+            <p>Use este espaço para dúvidas, relatos de erro, sugestões de melhoria e retorno acadêmico sobre o uso da ferramenta.</p>
+            <div class="contact-divider" aria-hidden="true"></div>
+            <div class="contact-email-block">
+              <span class="contact-email-label">E-mail institucional</span>
+              <a href="mailto:odonto.ai@universidade.br" class="contact-email-link">odonto.ai@universidade.br</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REFERÊNCIAS -->
+    <section id="referencias" class="section reveal" aria-labelledby="ref-title">
+      <div class="container">
+        <div class="section-title">
+          <div class="kicker">Referências &amp; Publicações</div>
+          <h2 id="ref-title">Bases científicas do projeto</h2>
+          <p>Seção reservada para as referências bibliográficas e futuras publicações relacionadas ao desenvolvimento da ferramenta.</p>
+        </div>
+        <div class="card references-card">
+          <h3>Referências</h3>
+          <ul class="references-list">
+            <li>ALVES, D. B. M. et al. Evaluation of mandibular odontogenic keratocyst and ameloblastoma by panoramic radiograph and computed tomography. <em>Dentomaxillofacial Radiology</em>, v. 47, n. 7, 2018.</li>
+            <li>KSHIRSAGAR, R. A. et al. Odontogenic keratocyst: analytical review of 97 cases. <em>Journal of Oral Biology and Craniofacial Research</em>, v. 9, n. 1, p. 56–59, 2019.</li>
+            <li>LIU, Z. et al. Differential diagnosis of ameloblastoma and odontogenic keratocyst by machine learning of panoramic radiographs. <em>International Journal of Computer Assisted Radiology and Surgery</em>, v. 16, n. 3, p. 415–422, 2021.</li>
+            <li>SHOORGASHTI, R. et al. Artificial intelligence models accuracy for odontogenic keratocyst detection from panoramic view radiographs: a systematic review and meta-analysis. <em>Health Science Reports</em>, v. 8, n. 3, e70028, 2025.</li>
+            <li>SIM, S. Y. et al. Differential diagnosis of OKC and SBC on panoramic radiographs: leveraging deep learning algorithms. <em>Diagnostics</em>, v. 14, n. 11, p. 1144, 2024.</li>
+            <li>ZHANG, X. et al. Segmentation-guided preprocessing improves deep learning diagnostic accuracy of ameloblastoma and odontogenic keratocyst in cone beam CT images. <em>Diagnostics</em>, v. 16, n. 4, p. 416, 2026.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div><strong>OdontoCysto AI</strong><br /><span class="tiny">Projeto acadêmico de apoio ao diagnóstico.</span></div>
+      <nav aria-label="Links do rodapé" style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="termos-de-uso.html">Termos de Uso</a>
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <a href="#suporte">Contato</a>
+        <a href="#referencias">Referências</a>
+      </nav>
+    </div>
+  </footer>
+
+  <button class="scroll-top-btn" aria-label="Voltar ao topo">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
